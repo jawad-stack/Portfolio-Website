@@ -1,6 +1,8 @@
 export interface PortfolioBlogFaq {
-  q: string;
-  a: string;
+  q?: string;
+  a?: string;
+  question?: string;
+  answer?: string;
 }
 
 export interface PortfolioBlogPost {

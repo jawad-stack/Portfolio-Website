@@ -105,7 +105,10 @@ const BlogPostPage = ({ slug, onNavigate }: BlogPostPageProps) => {
             {post.title}
           </h1>
 
-          <p className="text-base sm:text-lg text-gray-300 leading-7 mb-6">
+          <p className="geo-direct-answer text-base sm:text-lg text-gray-200 leading-7 mb-6 rounded-lg border border-gray-700/80 bg-[#111827] px-4 py-3.5">
+            <span className="block text-[11px] font-semibold uppercase tracking-wider text-designColor mb-1">
+              Quick Summary · By {post.authorName || SITE_CONFIG.fullName}
+            </span>
             {post.description}
           </p>
 
@@ -179,19 +182,24 @@ const BlogPostPage = ({ slug, onNavigate }: BlogPostPageProps) => {
               Frequently Asked Questions
             </h2>
             <div className="space-y-6">
-              {post.faq.map((item, idx) => (
-                <div
-                  key={idx}
-                  className="border-b border-gray-800 pb-5 last:border-b-0 last:pb-0"
-                >
-                  <h3 className="text-base sm:text-lg font-semibold text-gray-100 mb-2">
-                    {item.q}
-                  </h3>
-                  <p className="text-sm sm:text-base text-gray-300 leading-7">
-                    {item.a}
-                  </p>
-                </div>
-              ))}
+              {post.faq.map((item, idx) => {
+                const question = item.q || item.question || "";
+                const answer = item.a || item.answer || "";
+                if (!question || !answer) return null;
+                return (
+                  <div
+                    key={idx}
+                    className="border-b border-gray-800 pb-5 last:border-b-0 last:pb-0"
+                  >
+                    <h3 className="text-base sm:text-lg font-semibold text-gray-100 mb-2">
+                      {question}
+                    </h3>
+                    <p className="text-sm sm:text-base text-gray-300 leading-7">
+                      {answer}
+                    </p>
+                  </div>
+                );
+              })}
             </div>
           </section>
         )}

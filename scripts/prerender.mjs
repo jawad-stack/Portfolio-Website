@@ -87,6 +87,7 @@ function buildRouteHeadHtml(
   }
 
   const extraHeadBlocks = [
+    `    <link rel="alternate" type="text/plain" title="LLMs Context" href="${SITE_URL}/llms.txt" />`,
     ...extraMeta,
     ...extraSchemas.map(
       (schema) =>
@@ -111,7 +112,12 @@ try {
 
   // 1. Prerender homepage "/"
   const homeAppHtml = render("/");
-  const finalHomeHtml = template.replace("<!--app-html-->", homeAppHtml);
+  const finalHomeHtml = template
+    .replace("<!--app-html-->", homeAppHtml)
+    .replace(
+      "</head>",
+      `    <link rel="alternate" type="text/plain" title="LLMs Context" href="${SITE_URL}/llms.txt" />\n  </head>`
+    );
 
   const schemaMatches = [
     ...finalHomeHtml.matchAll(
@@ -231,6 +237,11 @@ try {
   for (const post of posts) {
     if (!post?.slug) continue;
     const postUrl = `${SITE_URL}/blog/${post.slug}`;
+    const wordCount = String(post.bodyMd || "")
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean).length;
+
     const postSchemas = [
       {
         "@context": "https://schema.org",
@@ -241,6 +252,16 @@ try {
         dateModified: post.updatedAt || post.publishedAt,
         url: postUrl,
         mainEntityOfPage: postUrl,
+        inLanguage: "en",
+        isAccessibleForFree: true,
+        wordCount,
+        articleSection: post.category || "Engineering",
+        about: post.primaryKeyword || post.category || "Software Engineering",
+        speakable: {
+          "@type": "SpeakableSpecification",
+          cssSelector: ["h1", ".geo-direct-answer", "h2"],
+        },
+        ...(post.sourceUrl ? { citation: post.sourceUrl } : {}),
         author: {
           "@type": "Person",
           "@id": `${SITE_URL}/#person`,
@@ -265,11 +286,20 @@ try {
       },
     ];
 
-    if (Array.isArray(post.faq) && post.faq.length > 0) {
+    const normalizedFaqs = Array.isArray(post.faq)
+      ? post.faq
+          .map((item) => ({
+            q: item?.q || item?.question || "",
+            a: item?.a || item?.answer || "",
+          }))
+          .filter((item) => item.q && item.a)
+      : [];
+
+    if (normalizedFaqs.length > 0) {
       postSchemas.push({
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        mainEntity: post.faq.map((item) => ({
+        mainEntity: normalizedFaqs.map((item) => ({
           "@type": "Question",
           name: item.q,
           acceptedAnswer: {
@@ -313,8 +343,76 @@ try {
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls.join("\n")}\n</urlset>\n`;
   fs.writeFileSync(path.join(distDir, "sitemap.xml"), sitemapXml, "utf8");
 
+  // 4. Generate GEO / LLM discovery files: /llms.txt and /llms-full.txt
+  const llmsIndexLines = [
+    "# Jawad Iqbal — Senior Software Engineer & MERN Stack Developer",
+    "",
+    "> Canonical portfolio, architecture notes, and technical engineering blog by Jawad Iqbal (Xeven Solutions, Lahore, Pakistan). Specializes in React.js, Next.js, TypeScript, Node.js, Express.js, PostgreSQL, MongoDB, FinTech integrations, and deterministic AI/LangGraph workflows.",
+    "",
+    "## Canonical Pages",
+    `- Portfolio & Experience: ${SITE_URL}/`,
+    `- Engineering Blog Index: ${SITE_URL}/blog`,
+    `- Full Article Corpus (Markdown): ${SITE_URL}/llms-full.txt`,
+    "",
+    "## Core Expertise & Entities",
+    "- Frontend: React.js, Next.js (App Router, SSR/SSG), TypeScript, Tailwind CSS, Core Web Vitals (INP, LCP)",
+    "- Backend: Node.js, Express.js, REST APIs, Zod validation, PostgreSQL, Prisma, MongoDB, Idempotent Job Queues",
+    "- AI Engineering: Google Gemini API, LangChain, LangGraph, Structured JSON Extraction, Deterministic AI Workflows",
+    "",
+    "## Published Engineering Articles",
+    ...posts
+      .filter((p) => p?.slug)
+      .map(
+        (p) =>
+          `- [${p.title}](${SITE_URL}/blog/${p.slug}): ${p.description} (Category: ${p.category || "Engineering"}, Keyword: ${p.primaryKeyword || "Software Engineering"})`
+      ),
+    "",
+    "## Profiles",
+    "- LinkedIn: https://www.linkedin.com/in/jawadiqbal962/",
+    "- GitHub: https://github.com/jawad-stack",
+  ];
+  fs.writeFileSync(path.join(distDir, "llms.txt"), llmsIndexLines.join("\n"), "utf8");
+
+  const llmsFullSections = [
+    "# Jawad Iqbal — Full Engineering Knowledge Base",
+    "",
+    `Canonical URL: ${SITE_URL}/`,
+    `Updated: ${today}`,
+    "",
+    ...posts
+      .filter((p) => p?.slug)
+      .flatMap((p) => {
+        const faqs = Array.isArray(p.faq)
+          ? p.faq
+              .map((item) => ({ q: item?.q || item?.question || "", a: item?.a || item?.answer || "" }))
+              .filter((f) => f.q && f.a)
+          : [];
+        return [
+          "---",
+          "",
+          `## ${p.title}`,
+          `- URL: ${SITE_URL}/blog/${p.slug}`,
+          `- Author: ${p.authorName || "Jawad Iqbal"}`,
+          `- Category: ${p.category || "Engineering"}`,
+          `- Published: ${p.publishedAt}`,
+          `- Summary: ${p.description}`,
+          "",
+          p.bodyMd || "",
+          ...(faqs.length > 0
+            ? [
+                "",
+                "### Frequently Asked Questions",
+                ...faqs.flatMap((f) => [`**${f.q}**`, f.a, ""]),
+              ]
+            : []),
+          "",
+        ];
+      }),
+  ];
+  fs.writeFileSync(path.join(distDir, "llms-full.txt"), llmsFullSections.join("\n"), "utf8");
+
   console.log(
-    `Prerendered dist/index.html, dist/blog/index.html, and ${posts.length} blog article pages; verified all ${requiredChecks.length} SEO checks.`
+    `Prerendered dist/index.html, dist/blog/index.html, ${posts.length} blog article pages, and llms.txt/llms-full.txt; verified all ${requiredChecks.length} SEO checks.`
   );
 } finally {
   fs.rmSync(ssrDir, { recursive: true, force: true });

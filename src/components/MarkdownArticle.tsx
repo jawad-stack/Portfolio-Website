@@ -199,6 +199,60 @@ const MarkdownArticle = ({ markdown }: MarkdownArticleProps) => {
       continue;
     }
 
+    const tableSeparatorRegex = new RegExp("^\\|\\s*[-:|\\s]+\\|$");
+    if (
+      trimmed.startsWith("|") &&
+      i + 1 < lines.length &&
+      tableSeparatorRegex.test(lines[i + 1].trim())
+    ) {
+      const parseCells = (row: string) =>
+        row
+          .trim()
+          .replace(/^\|/, "")
+          .replace(/\|$/, "")
+          .split("|")
+          .map((c) => c.trim());
+
+      const headers = parseCells(trimmed);
+      i += 2; // Skip header & separator
+      const rows: string[][] = [];
+      while (i < lines.length && lines[i].trim().startsWith("|")) {
+        rows.push(parseCells(lines[i]));
+        i += 1;
+      }
+
+      blocks.push(
+        <div
+          key={blockKey}
+          className="my-6 overflow-x-auto rounded-lg border border-gray-700/80"
+        >
+          <table className="w-full text-left text-sm text-lightText">
+            <thead className="bg-[#111827] text-xs uppercase tracking-wider text-gray-200">
+              <tr>
+                {headers.map((head, hIdx) => (
+                  <th key={hIdx} className="px-4 py-3 font-semibold border-b border-gray-700">
+                    {renderInline(head)}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-gray-800 bg-[#0b1220]">
+              {rows.map((cells, rIdx) => (
+                <tr key={rIdx}>
+                  {cells.map((cell, cIdx) => (
+                    <td key={cIdx} className="px-4 py-3 align-top leading-6">
+                      {renderInline(cell)}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+      continue;
+    }
+
     const paraLines: string[] = [];
     while (
       i < lines.length &&
@@ -208,6 +262,7 @@ const MarkdownArticle = ({ markdown }: MarkdownArticleProps) => {
       !lines[i].trim().startsWith("- ") &&
       !lines[i].trim().startsWith("* ") &&
       !lines[i].trim().startsWith("> ") &&
+      !lines[i].trim().startsWith("|") &&
       !/^\d+\.\s+/.test(lines[i].trim())
     ) {
       paraLines.push(lines[i].trim());
