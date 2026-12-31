@@ -20,7 +20,19 @@ function escapeHtml(value = "") {
     .replace(/"/g, "&quot;");
 }
 
-function buildRouteHeadHtml(baseTemplate, { title, description, canonicalUrl, ogType = "website", extraSchemas = [] }) {
+function buildRouteHeadHtml(
+  baseTemplate,
+  {
+    title,
+    description,
+    canonicalUrl,
+    keywords,
+    ogType = "website",
+    publishedTime,
+    modifiedTime,
+    extraSchemas = [],
+  }
+) {
   let html = baseTemplate;
 
   html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(title)}</title>`);
@@ -28,6 +40,12 @@ function buildRouteHeadHtml(baseTemplate, { title, description, canonicalUrl, og
     /<meta\s+name="description"\s+content="[\s\S]*?"\s*\/>/i,
     `<meta name="description" content="${escapeHtml(description)}" />`
   );
+  if (keywords) {
+    html = html.replace(
+      /<meta\s+name="keywords"\s+content="[\s\S]*?"\s*\/>/i,
+      `<meta name="keywords" content="${escapeHtml(keywords)}" />`
+    );
+  }
   html = html.replace(
     /<link\s+rel="canonical"\s+href="[\s\S]*?"\s*\/>/i,
     `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />`
@@ -57,14 +75,27 @@ function buildRouteHeadHtml(baseTemplate, { title, description, canonicalUrl, og
     `<meta name="twitter:description" content="${escapeHtml(description)}" />`
   );
 
-  if (extraSchemas.length > 0) {
-    const schemaScripts = extraSchemas
-      .map(
-        (schema) =>
-          `    <script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script>`
-      )
-      .join("\n");
-    html = html.replace("</head>", `${schemaScripts}\n  </head>`);
+  const extraMeta = [];
+  if (publishedTime) {
+    extraMeta.push(`    <meta property="article:published_time" content="${escapeHtml(publishedTime)}" />`);
+  }
+  if (modifiedTime) {
+    extraMeta.push(`    <meta property="article:modified_time" content="${escapeHtml(modifiedTime)}" />`);
+  }
+  if (ogType === "article") {
+    extraMeta.push(`    <meta property="article:author" content="Jawad Iqbal" />`);
+  }
+
+  const extraHeadBlocks = [
+    ...extraMeta,
+    ...extraSchemas.map(
+      (schema) =>
+        `    <script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script>`
+    ),
+  ];
+
+  if (extraHeadBlocks.length > 0) {
+    html = html.replace("</head>", `${extraHeadBlocks.join("\n")}\n  </head>`);
   }
 
   return html;
@@ -255,7 +286,12 @@ try {
       title: `${post.title} — Jawad Iqbal`,
       description: post.description,
       canonicalUrl: postUrl,
+      keywords: [post.primaryKeyword, ...(Array.isArray(post.tags) ? post.tags : []), "Jawad Iqbal"]
+        .filter(Boolean)
+        .join(", "),
       ogType: "article",
+      publishedTime: post.publishedAt,
+      modifiedTime: post.updatedAt || post.publishedAt,
       extraSchemas: postSchemas,
     }).replace("<!--app-html-->", render(`/blog/${post.slug}`));
     fs.writeFileSync(path.join(postDir, "index.html"), postHtml, "utf8");

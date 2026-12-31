@@ -7,7 +7,7 @@ interface MarkdownArticleProps {
 function renderInline(text: string): React.ReactNode[] {
   const nodes: React.ReactNode[] = [];
   const tokenRegex =
-    /(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\(https?:\/\/[^)]+\)|\*[^*]+\*)/g;
+    /(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\((?:https?:\/\/|\/)[^)]+\)|\*[^*]+\*)/g;
   let lastIndex = 0;
   let match: RegExpExecArray | null;
   let keyIdx = 0;
@@ -36,14 +36,17 @@ function renderInline(text: string): React.ReactNode[] {
         </code>
       );
     } else if (token.startsWith("[")) {
-      const linkMatch = token.match(/^\[([^\]]+)\]\((https?:\/\/[^)]+)\)$/);
+      const linkMatch = token.match(/^\[([^\]]+)\]\(((?:https?:\/\/|\/)[^)]+)\)$/);
       if (linkMatch) {
+        const href = linkMatch[2];
+        const isExternal = href.startsWith("http");
         nodes.push(
           <a
             key={keyIdx}
-            href={linkMatch[2]}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={href}
+            {...(isExternal
+              ? { target: "_blank", rel: "noopener noreferrer" }
+              : {})}
             className="text-designColor underline decoration-designColor/50 underline-offset-4 hover:decoration-designColor"
           >
             {linkMatch[1]}
