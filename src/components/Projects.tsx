@@ -79,18 +79,6 @@ const PROJECTS: PortfolioProject[] = [
     liveUrl: "https://organicbazaar.online",
   },
   {
-    title: "Mammoth Household Inventory",
-    group: "ventures",
-    category: "Offline PWA",
-    impact: "Offline-First Sync · Multi-Tenant API",
-    des: "Spatial inventory PWA and Express REST API helping multi-person households track items across nested locations with Drizzle ORM, PostgreSQL full-text search, and Dexie IndexedDB offline queue sync.",
-    src: projectOne,
-    alt: "Mammoth Household Inventory PWA by Jawad Iqbal",
-    techStack: ["Next.js 14", "Express.js", "PostgreSQL", "Drizzle ORM", "Dexie"],
-    githubUrl: "https://github.com/jawad-stack/house-thing-finder",
-    liveUrl: "https://house-thing-finder-web-five.vercel.app",
-  },
-  {
     title: "Mammoth-AI — J.P. Morgan FinTech",
     group: "enterprise",
     category: "Enterprise FinTech",

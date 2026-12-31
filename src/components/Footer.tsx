@@ -25,10 +25,6 @@ const LIVE_VENTURES = [
     label: "Organic Bazaar Store",
     href: "https://organicbazaar.online",
   },
-  {
-    label: "Mammoth Household Inventory",
-    href: "https://house-thing-finder-web-five.vercel.app",
-  },
 ];
 
 interface FooterProps {
