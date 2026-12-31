@@ -6,6 +6,7 @@ import {
 } from "react-icons/fa";
 import { logo } from "../assets";
 import { getAllBlogPosts, getBlogPostBySlug } from "../data/blog";
+import { extractHeadings } from "../data/blog/headings";
 import { SITE_CONFIG } from "../constants/seo";
 import MarkdownArticle from "./MarkdownArticle";
 
@@ -56,10 +57,19 @@ const BlogPostPage = ({ slug, onNavigate }: BlogPostPageProps) => {
   const relatedPosts = getAllBlogPosts()
     .filter((item) => item.slug !== post.slug)
     .slice(0, 2);
+  const headings = extractHeadings(post.bodyMd);
+  const hasToc = headings.length > 0;
 
   return (
     <article className="w-full py-12 sm:py-16">
-      <div className="max-w-3xl mx-auto">
+      <div
+        className={
+          hasToc
+            ? "max-w-6xl mx-auto xl:grid xl:grid-cols-[minmax(0,48rem)_17rem] xl:justify-center xl:gap-10 xl:items-start"
+            : "max-w-3xl mx-auto"
+        }
+      >
+        <div className="max-w-3xl mx-auto xl:mx-0 w-full">
         <nav
           aria-label="Breadcrumb"
           className="mb-8 flex flex-wrap items-center gap-2 text-xs sm:text-sm text-gray-400"
@@ -112,6 +122,25 @@ const BlogPostPage = ({ slug, onNavigate }: BlogPostPageProps) => {
             {post.description}
           </p>
 
+          {post.keyTakeaways && post.keyTakeaways.length > 0 && (
+            <div className="mb-6 rounded-lg border border-gray-700/80 bg-[#151c2f] px-4 py-3.5">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-designColor mb-2">
+                Key Takeaways
+              </p>
+              <ul className="space-y-1.5 text-sm text-gray-200 leading-6">
+                {post.keyTakeaways.map((takeaway, idx) => (
+                  <li key={idx} className="flex items-start gap-2.5">
+                    <span
+                      aria-hidden="true"
+                      className="mt-2 h-1.5 w-1.5 rounded-full bg-designColor shrink-0"
+                    />
+                    <span>{takeaway}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <img
@@ -146,20 +175,62 @@ const BlogPostPage = ({ slug, onNavigate }: BlogPostPageProps) => {
           </div>
         </header>
 
+        {hasToc && (
+          <details className="xl:hidden mb-8 rounded-xl border border-gray-700/80 bg-[#111827] px-5 py-4">
+            <summary className="cursor-pointer select-none text-xs font-semibold uppercase tracking-wider text-designColor flex items-center justify-between">
+              <span>On This Page ({headings.length})</span>
+              <span className="text-[11px] font-normal text-gray-400">
+                Toggle
+              </span>
+            </summary>
+            <nav aria-label="Table of contents" className="mt-3 pt-3 border-t border-gray-800">
+              <ul className="space-y-2 text-sm">
+                {headings.map((heading) => (
+                  <li
+                    key={heading.id}
+                    className={heading.level === 3 ? "pl-4" : ""}
+                  >
+                    <a
+                      href={`#${heading.id}`}
+                      className="block text-gray-300 hover:text-designColor transition-colors leading-6"
+                    >
+                      {heading.text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </details>
+        )}
+
         <MarkdownArticle markdown={post.bodyMd} />
 
-        {post.sourceUrl && (
-          <div className="mt-8 rounded-lg border border-gray-700/80 bg-[#151c2f] p-4 text-sm text-gray-300 flex items-center justify-between gap-4">
-            <span>Reference inspiration &amp; industry source:</span>
-            <a
-              href={post.sourceUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-designColor hover:underline shrink-0"
-            >
-              Read source
-              <FaExternalLinkAlt className="text-xs" />
-            </a>
+        {(post.sourceUrl || post.sourceName) && (
+          <div className="mt-8 rounded-lg border border-gray-700/80 bg-[#151c2f] p-4 text-sm text-gray-300 flex flex-wrap items-center justify-between gap-4">
+            <span>
+              Reference inspiration &amp; industry source
+              {post.sourceName ? (
+                <>
+                  :{" "}
+                  <strong className="font-semibold text-white">
+                    {post.sourceName}
+                  </strong>
+                </>
+              ) : (
+                ":"
+              )}
+            </span>
+            {post.sourceUrl && (
+              <a
+                href={post.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-designColor hover:underline shrink-0"
+              >
+                {post.sourceName ? `Read on ${post.sourceName}` : "Read source"}
+                <FaExternalLinkAlt className="text-xs" />
+              </a>
+            )}
           </div>
         )}
 
@@ -263,6 +334,38 @@ const BlogPostPage = ({ slug, onNavigate }: BlogPostPageProps) => {
             Get in touch &rarr;
           </a>
         </div>
+        </div>
+
+        {hasToc && (
+          <aside className="hidden xl:block sticky top-28">
+            <div className="rounded-xl border border-gray-700/80 bg-[#111827] p-5">
+              <p className="text-xs font-semibold uppercase tracking-wider text-designColor mb-3">
+                On This Page
+              </p>
+              <nav aria-label="Table of contents">
+                <ul className="space-y-2 text-sm">
+                  {headings.map((heading) => (
+                    <li
+                      key={heading.id}
+                      className={
+                        heading.level === 3
+                          ? "pl-3.5 border-l border-gray-800"
+                          : ""
+                      }
+                    >
+                      <a
+                        href={`#${heading.id}`}
+                        className="block text-gray-300 hover:text-designColor transition-colors leading-snug"
+                      >
+                        {heading.text}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            </div>
+          </aside>
+        )}
       </div>
     </article>
   );

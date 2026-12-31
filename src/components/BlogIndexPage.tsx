@@ -24,6 +24,8 @@ const BlogIndexPage = ({ onNavigate }: BlogIndexPageProps) => {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [query, setQuery] = useState("");
 
+  const hasActiveFilter = selectedCategory !== "All" || query.trim().length > 0;
+
   const filteredPosts = useMemo(() => {
     const q = query.trim().toLowerCase();
     return allPosts.filter((post) => {
@@ -34,10 +36,17 @@ const BlogIndexPage = ({ onNavigate }: BlogIndexPageProps) => {
       return (
         post.title.toLowerCase().includes(q) ||
         post.description.toLowerCase().includes(q) ||
+        post.category.toLowerCase().includes(q) ||
+        (post.primaryKeyword?.toLowerCase().includes(q) ?? false) ||
         post.tags.some((t) => t.toLowerCase().includes(q))
       );
     });
   }, [allPosts, query, selectedCategory]);
+
+  const handleClearFilters = () => {
+    setSelectedCategory("All");
+    setQuery("");
+  };
 
   return (
     <section className="w-full py-12 sm:py-16 min-h-[70vh]">
@@ -68,7 +77,7 @@ const BlogIndexPage = ({ onNavigate }: BlogIndexPageProps) => {
         </p>
       </div>
 
-      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-10">
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
         <div className="flex flex-wrap gap-2">
           {categories.map((category) => (
             <button
@@ -99,16 +108,47 @@ const BlogIndexPage = ({ onNavigate }: BlogIndexPageProps) => {
         </div>
       </div>
 
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-8 text-xs sm:text-sm text-gray-400">
+        <p>
+          Showing{" "}
+          <span className="font-semibold text-gray-200">
+            {filteredPosts.length}
+          </span>{" "}
+          of{" "}
+          <span className="font-semibold text-gray-200">{allPosts.length}</span>{" "}
+          articles
+        </p>
+        {hasActiveFilter && (
+          <button
+            type="button"
+            onClick={handleClearFilters}
+            className="text-xs font-medium text-designColor hover:underline"
+          >
+            Clear filters
+          </button>
+        )}
+      </div>
+
       {filteredPosts.length === 0 ? (
         <div className="rounded-lg border border-gray-700 bg-[#151c2f] p-10 text-center text-gray-300">
-          No articles matched your filter. Try clearing the search query.
+          <p className="mb-4">
+            No articles matched your filter. Try clearing your category or
+            search query.
+          </p>
+          <button
+            type="button"
+            onClick={handleClearFilters}
+            className="inline-flex items-center justify-center rounded-lg bg-designColor px-4 py-2 text-xs sm:text-sm font-medium text-white hover:opacity-90 transition-opacity"
+          >
+            Clear filters
+          </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 xl:gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 xl:gap-10 items-stretch">
           {filteredPosts.map((post) => (
             <article
               key={post.slug}
-              className="w-full p-6 xl:p-8 rounded-lg shadow-shadowOne flex flex-col justify-between bg-gradient-to-r from-bodyColor to-[#202327] group hover:bg-gradient-to-b hover:from-gray-900 hover:to-gray-900 transition-colors duration-500"
+              className="w-full h-full p-6 xl:p-8 rounded-lg shadow-shadowOne flex flex-col justify-between bg-gradient-to-r from-bodyColor to-[#202327] group hover:bg-gradient-to-b hover:from-gray-900 hover:to-gray-900 transition-colors duration-500"
             >
               <div>
                 <div className="flex items-center justify-between gap-2 text-xs uppercase tracking-wider text-designColor mb-3">

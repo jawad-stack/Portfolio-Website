@@ -18,6 +18,9 @@ export interface PortfolioBlogPost {
   bodyMd: string;
   faq: PortfolioBlogFaq[];
   sourceUrl?: string;
+  sourceName?: string;
+  keyTakeaways?: string[];
+  trendingScore?: number;
   authorName: string;
   aiAssisted?: boolean;
 }

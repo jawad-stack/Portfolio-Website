@@ -30,49 +30,58 @@ function buildRouteHeadHtml(
     ogType = "website",
     publishedTime,
     modifiedTime,
+    articleSection,
+    articleTags = [],
     extraSchemas = [],
   }
 ) {
   let html = baseTemplate;
 
-  html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(title)}</title>`);
+  if (ogType !== "profile") {
+    html = html.replace(
+      /\s*<meta\s+property="profile:[^"]*"\s+content="[\s\S]*?"\s*\/?>\s*\n?/gi,
+      "\n"
+    );
+  }
+
+  html = html.replace(/<title>[\s\S]*?<\/title>/i, () => `<title>${escapeHtml(title)}</title>`);
   html = html.replace(
     /<meta\s+name="description"\s+content="[\s\S]*?"\s*\/>/i,
-    `<meta name="description" content="${escapeHtml(description)}" />`
+    () => `<meta name="description" content="${escapeHtml(description)}" />`
   );
   if (keywords) {
     html = html.replace(
       /<meta\s+name="keywords"\s+content="[\s\S]*?"\s*\/>/i,
-      `<meta name="keywords" content="${escapeHtml(keywords)}" />`
+      () => `<meta name="keywords" content="${escapeHtml(keywords)}" />`
     );
   }
   html = html.replace(
     /<link\s+rel="canonical"\s+href="[\s\S]*?"\s*\/>/i,
-    `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />`
+    () => `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />`
   );
   html = html.replace(
     /<meta\s+property="og:type"\s+content="[\s\S]*?"\s*\/>/i,
-    `<meta property="og:type" content="${escapeHtml(ogType)}" />`
+    () => `<meta property="og:type" content="${escapeHtml(ogType)}" />`
   );
   html = html.replace(
     /<meta\s+property="og:title"\s+content="[\s\S]*?"\s*\/>/i,
-    `<meta property="og:title" content="${escapeHtml(title)}" />`
+    () => `<meta property="og:title" content="${escapeHtml(title)}" />`
   );
   html = html.replace(
     /<meta\s+property="og:description"\s+content="[\s\S]*?"\s*\/>/i,
-    `<meta property="og:description" content="${escapeHtml(description)}" />`
+    () => `<meta property="og:description" content="${escapeHtml(description)}" />`
   );
   html = html.replace(
     /<meta\s+property="og:url"\s+content="[\s\S]*?"\s*\/>/i,
-    `<meta property="og:url" content="${escapeHtml(canonicalUrl)}" />`
+    () => `<meta property="og:url" content="${escapeHtml(canonicalUrl)}" />`
   );
   html = html.replace(
     /<meta\s+name="twitter:title"\s+content="[\s\S]*?"\s*\/>/i,
-    `<meta name="twitter:title" content="${escapeHtml(title)}" />`
+    () => `<meta name="twitter:title" content="${escapeHtml(title)}" />`
   );
   html = html.replace(
     /<meta\s+name="twitter:description"\s+content="[\s\S]*?"\s*\/>/i,
-    `<meta name="twitter:description" content="${escapeHtml(description)}" />`
+    () => `<meta name="twitter:description" content="${escapeHtml(description)}" />`
   );
 
   const extraMeta = [];
@@ -84,6 +93,17 @@ function buildRouteHeadHtml(
   }
   if (ogType === "article") {
     extraMeta.push(`    <meta property="article:author" content="Jawad Iqbal" />`);
+    if (articleSection) {
+      extraMeta.push(`    <meta property="article:section" content="${escapeHtml(articleSection)}" />`);
+    }
+    if (Array.isArray(articleTags)) {
+      for (const tag of articleTags) {
+        const cleanTag = String(tag || "").trim();
+        if (cleanTag) {
+          extraMeta.push(`    <meta property="article:tag" content="${escapeHtml(cleanTag)}" />`);
+        }
+      }
+    }
   }
 
   const extraHeadBlocks = [
@@ -96,10 +116,57 @@ function buildRouteHeadHtml(
   ];
 
   if (extraHeadBlocks.length > 0) {
-    html = html.replace("</head>", `${extraHeadBlocks.join("\n")}\n  </head>`);
+    html = html.replace("</head>", () => `${extraHeadBlocks.join("\n")}\n  </head>`);
   }
 
   return html;
+}
+
+function validatePrerenderedBlogPage(html, { routeLabel, canonicalUrl, expectedSchemaTypes }) {
+  const h1Count = (html.match(/<h1\b/gi) ?? []).length;
+  if (h1Count !== 1) {
+    throw new Error(`${routeLabel}: Expected exactly 1 <h1>, found ${h1Count}`);
+  }
+
+  if (html.includes("<!--app-html-->")) {
+    throw new Error(`${routeLabel}: Unreplaced <!--app-html--> placeholder`);
+  }
+
+  const canonicalMatch = html.match(/<link\s+rel="canonical"\s+href="([^"]*)"/i);
+  if (!canonicalMatch || canonicalMatch[1] !== escapeHtml(canonicalUrl)) {
+    throw new Error(
+      `${routeLabel}: Missing or mismatched canonical URL (expected ${canonicalUrl}, got ${canonicalMatch?.[1] || "none"})`
+    );
+  }
+
+  const descMatch = html.match(/<meta\s+name="description"\s+content="([^"]*)"/i);
+  if (!descMatch || !descMatch[1].trim()) {
+    throw new Error(`${routeLabel}: Missing or empty meta[name="description"]`);
+  }
+
+  if (/<meta\s+property="profile:/i.test(html)) {
+    throw new Error(`${routeLabel}: Unexpected profile:* meta tag leaked onto non-profile route`);
+  }
+
+  const jsonLdMatches = [
+    ...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g),
+  ];
+  const schemas = jsonLdMatches.map((m, idx) => {
+    try {
+      return JSON.parse(m[1]);
+    } catch (err) {
+      throw new Error(`${routeLabel}: Invalid JSON-LD block #${idx + 1}: ${err.message}`);
+    }
+  });
+
+  const types = new Set(schemas.map((s) => s?.["@type"]).filter(Boolean));
+  for (const requiredType of expectedSchemaTypes) {
+    if (!types.has(requiredType)) {
+      throw new Error(`${routeLabel}: Missing required JSON-LD schema @type="${requiredType}"`);
+    }
+  }
+
+  return schemas;
 }
 
 try {
@@ -113,10 +180,11 @@ try {
   // 1. Prerender homepage "/"
   const homeAppHtml = render("/");
   const finalHomeHtml = template
-    .replace("<!--app-html-->", homeAppHtml)
+    .replace("<!--app-html-->", () => homeAppHtml)
     .replace(
       "</head>",
-      `    <link rel="alternate" type="text/plain" title="LLMs Context" href="${SITE_URL}/llms.txt" />\n  </head>`
+      () =>
+        `    <link rel="alternate" type="text/plain" title="LLMs Context" href="${SITE_URL}/llms.txt" />\n  </head>`
     );
 
   const schemaMatches = [
@@ -231,7 +299,12 @@ try {
         ],
       },
     ],
-  }).replace("<!--app-html-->", render("/blog"));
+  }).replace("<!--app-html-->", () => render("/blog"));
+  validatePrerenderedBlogPage(blogIndexHtml, {
+    routeLabel: "/blog/index.html",
+    canonicalUrl: `${SITE_URL}/blog`,
+    expectedSchemaTypes: ["CollectionPage", "BreadcrumbList"],
+  });
   fs.writeFileSync(path.join(blogDir, "index.html"), blogIndexHtml, "utf8");
 
   for (const post of posts) {
@@ -248,6 +321,7 @@ try {
         "@type": "BlogPosting",
         headline: post.title,
         description: post.description,
+        image: `${SITE_URL}/jawad-iqbal-profile.png`,
         datePublished: post.publishedAt,
         dateModified: post.updatedAt || post.publishedAt,
         url: postUrl,
@@ -322,8 +396,25 @@ try {
       ogType: "article",
       publishedTime: post.publishedAt,
       modifiedTime: post.updatedAt || post.publishedAt,
+      articleSection: post.category || "Engineering",
+      articleTags: Array.isArray(post.tags) ? post.tags : [],
       extraSchemas: postSchemas,
-    }).replace("<!--app-html-->", render(`/blog/${post.slug}`));
+    }).replace("<!--app-html-->", () => render(`/blog/${post.slug}`));
+    const expectedTypes = ["BlogPosting", "BreadcrumbList"];
+    if (normalizedFaqs.length > 0) {
+      expectedTypes.push("FAQPage");
+    }
+    const postParsedSchemas = validatePrerenderedBlogPage(postHtml, {
+      routeLabel: `/blog/${post.slug}/index.html`,
+      canonicalUrl: postUrl,
+      expectedSchemaTypes: expectedTypes,
+    });
+    const blogPostingSchema = postParsedSchemas.find(
+      (s) => s?.["@type"] === "BlogPosting"
+    );
+    if (!blogPostingSchema?.image) {
+      throw new Error(`/blog/${post.slug}/index.html: BlogPosting JSON-LD missing image`);
+    }
     fs.writeFileSync(path.join(postDir, "index.html"), postHtml, "utf8");
   }
 
@@ -362,10 +453,19 @@ try {
     "## Published Engineering Articles",
     ...posts
       .filter((p) => p?.slug)
-      .map(
-        (p) =>
-          `- [${p.title}](${SITE_URL}/blog/${p.slug}): ${p.description} (Category: ${p.category || "Engineering"}, Keyword: ${p.primaryKeyword || "Software Engineering"})`
-      ),
+      .flatMap((p) => {
+        const takeaways = Array.isArray(p.keyTakeaways)
+          ? p.keyTakeaways.map((t) => String(t || "").trim()).filter(Boolean)
+          : [];
+        const sourcePart = p.sourceName ? `, Source: ${p.sourceName}` : "";
+        const lines = [
+          `- [${p.title}](${SITE_URL}/blog/${p.slug}): ${p.description} (Category: ${p.category || "Engineering"}, Keyword: ${p.primaryKeyword || "Software Engineering"}${sourcePart})`,
+        ];
+        if (takeaways.length > 0) {
+          lines.push(`  - Key Takeaways: ${takeaways.join(" | ")}`);
+        }
+        return lines;
+      }),
     "",
     "## Profiles",
     "- LinkedIn: https://www.linkedin.com/in/jawadiqbal962/",
@@ -387,6 +487,9 @@ try {
               .map((item) => ({ q: item?.q || item?.question || "", a: item?.a || item?.answer || "" }))
               .filter((f) => f.q && f.a)
           : [];
+        const takeaways = Array.isArray(p.keyTakeaways)
+          ? p.keyTakeaways.map((t) => String(t || "").trim()).filter(Boolean)
+          : [];
         return [
           "---",
           "",
@@ -395,7 +498,19 @@ try {
           `- Author: ${p.authorName || "Jawad Iqbal"}`,
           `- Category: ${p.category || "Engineering"}`,
           `- Published: ${p.publishedAt}`,
+          ...(p.sourceName || p.sourceUrl
+            ? [
+                `- Source: ${[p.sourceName, p.sourceUrl].filter(Boolean).join(" — ")}`,
+              ]
+            : []),
           `- Summary: ${p.description}`,
+          ...(takeaways.length > 0
+            ? [
+                "",
+                "### Key Takeaways",
+                ...takeaways.map((t) => `- ${t}`),
+              ]
+            : []),
           "",
           p.bodyMd || "",
           ...(faqs.length > 0

@@ -1,4 +1,5 @@
 import React from "react";
+import { createHeadingSlugger, stripInlineMarkdown } from "../data/blog/headings";
 
 interface MarkdownArticleProps {
   markdown: string;
@@ -7,7 +8,7 @@ interface MarkdownArticleProps {
 function renderInline(text: string): React.ReactNode[] {
   const nodes: React.ReactNode[] = [];
   const tokenRegex =
-    /(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\((?:https?:\/\/|\/)[^)]+\)|\*[^*]+\*)/g;
+    /(\*\*[^*]+\*\*|`[^`]+`|\[[^\]]+\]\((?:https?:\/\/|\/|#)[^)]+\)|\*[^*]+\*)/g;
   let lastIndex = 0;
   let match: RegExpExecArray | null;
   let keyIdx = 0;
@@ -36,7 +37,9 @@ function renderInline(text: string): React.ReactNode[] {
         </code>
       );
     } else if (token.startsWith("[")) {
-      const linkMatch = token.match(/^\[([^\]]+)\]\(((?:https?:\/\/|\/)[^)]+)\)$/);
+      const linkMatch = token.match(
+        /^\[([^\]]+)\]\(((?:https?:\/\/|\/|#)[^)]+)\)$/
+      );
       if (linkMatch) {
         const href = linkMatch[2];
         const isExternal = href.startsWith("http");
@@ -74,8 +77,10 @@ function renderInline(text: string): React.ReactNode[] {
 }
 
 const MarkdownArticle = ({ markdown }: MarkdownArticleProps) => {
-  const lines = markdown.replace(/\r\n/g, "\n").split("\n");
+  const lines = String(markdown || "").replace(/\r\n/g, "\n").split("\n");
   const blocks: React.ReactNode[] = [];
+  const nextSlug = createHeadingSlugger();
+  const headingLineRegex = /^#{1,6}\s+\S/;
   let i = 0;
   let blockKey = 0;
 
@@ -90,15 +95,18 @@ const MarkdownArticle = ({ markdown }: MarkdownArticleProps) => {
 
     blockKey += 1;
 
-    if (trimmed.startsWith("```")) {
+    if (trimmed.startsWith("```") || trimmed.startsWith("~~~")) {
+      const fence = trimmed.slice(0, 3);
       const lang = trimmed.slice(3).trim();
       const codeLines: string[] = [];
       i += 1;
-      while (i < lines.length && !lines[i].trim().startsWith("```")) {
+      while (i < lines.length && !lines[i].trim().startsWith(fence)) {
         codeLines.push(lines[i]);
         i += 1;
       }
-      i += 1;
+      if (i < lines.length) {
+        i += 1;
+      }
       blocks.push(
         <pre
           key={blockKey}
@@ -115,27 +123,53 @@ const MarkdownArticle = ({ markdown }: MarkdownArticleProps) => {
       continue;
     }
 
-    if (trimmed.startsWith("## ")) {
+    const h4PlusMatch = trimmed.match(/^#{4,6}\s+(.+)$/);
+    if (h4PlusMatch) {
+      const rawText = h4PlusMatch[1].replace(/\s+#+\s*$/, "");
       blocks.push(
-        <h2
+        <h4
           key={blockKey}
-          className="mt-10 mb-4 font-titleFont text-2xl sm:text-3xl font-bold text-white"
+          className="scroll-mt-28 mt-6 mb-2 font-titleFont text-lg sm:text-xl font-semibold text-gray-200"
         >
-          {renderInline(trimmed.slice(3))}
-        </h2>
+          {renderInline(rawText)}
+        </h4>
       );
       i += 1;
       continue;
     }
 
-    if (trimmed.startsWith("### ")) {
+    const h3Match = trimmed.match(/^###\s+(.+)$/);
+    if (h3Match) {
+      const rawText = h3Match[1].replace(/\s+#+\s*$/, "");
+      const plainText = stripInlineMarkdown(rawText);
+      const id = plainText ? nextSlug(plainText) : undefined;
       blocks.push(
         <h3
           key={blockKey}
-          className="mt-8 mb-3 font-titleFont text-xl sm:text-2xl font-semibold text-gray-100"
+          id={id}
+          className="scroll-mt-28 mt-8 mb-3 font-titleFont text-xl sm:text-2xl font-semibold text-gray-100"
         >
-          {renderInline(trimmed.slice(4))}
+          {renderInline(rawText)}
         </h3>
+      );
+      i += 1;
+      continue;
+    }
+
+    const h1OrH2Match = trimmed.match(/^#{1,2}\s+(.+)$/);
+    if (h1OrH2Match) {
+      // Downgrade any unexpected `# ` H1 inside markdown body to `<h2>` so the page has a single `<h1>`.
+      const rawText = h1OrH2Match[1].replace(/\s+#+\s*$/, "");
+      const plainText = stripInlineMarkdown(rawText);
+      const id = plainText ? nextSlug(plainText) : undefined;
+      blocks.push(
+        <h2
+          key={blockKey}
+          id={id}
+          className="scroll-mt-28 mt-10 mb-4 font-titleFont text-2xl sm:text-3xl font-bold text-white"
+        >
+          {renderInline(rawText)}
+        </h2>
       );
       i += 1;
       continue;
@@ -254,18 +288,29 @@ const MarkdownArticle = ({ markdown }: MarkdownArticleProps) => {
     }
 
     const paraLines: string[] = [];
-    while (
-      i < lines.length &&
-      lines[i].trim() &&
-      !lines[i].trim().startsWith("#") &&
-      !lines[i].trim().startsWith("```") &&
-      !lines[i].trim().startsWith("- ") &&
-      !lines[i].trim().startsWith("* ") &&
-      !lines[i].trim().startsWith("> ") &&
-      !lines[i].trim().startsWith("|") &&
-      !/^\d+\.\s+/.test(lines[i].trim())
-    ) {
-      paraLines.push(lines[i].trim());
+    while (i < lines.length) {
+      const nextTrimmed = lines[i].trim();
+      if (
+        !nextTrimmed ||
+        headingLineRegex.test(nextTrimmed) ||
+        nextTrimmed.startsWith("```") ||
+        nextTrimmed.startsWith("~~~") ||
+        nextTrimmed.startsWith("- ") ||
+        nextTrimmed.startsWith("* ") ||
+        nextTrimmed.startsWith("> ") ||
+        /^\d+\.\s+/.test(nextTrimmed) ||
+        (nextTrimmed.startsWith("|") &&
+          i + 1 < lines.length &&
+          tableSeparatorRegex.test(lines[i + 1].trim()))
+      ) {
+        break;
+      }
+      paraLines.push(nextTrimmed);
+      i += 1;
+    }
+
+    if (paraLines.length === 0) {
+      paraLines.push(trimmed);
       i += 1;
     }
 
