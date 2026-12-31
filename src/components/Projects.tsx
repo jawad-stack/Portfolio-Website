@@ -91,6 +91,36 @@ const PROJECTS: PortfolioProject[] = [
     liveUrl: "https://house-thing-finder-web-five.vercel.app",
   },
   {
+    title: "Mammoth-AI — J.P. Morgan FinTech",
+    group: "enterprise",
+    category: "Enterprise FinTech",
+    impact: "Multi-Million-Dollar Supplier Volume · J.P. Morgan",
+    des: "Enterprise fintech platform processing multi-million-dollar supplier transactions with secure J.P. Morgan banking integrations, automated email data extraction tooling, and Jenkins CI/CD pipelines.",
+    src: projectOne,
+    alt: "Mammoth-AI enterprise fintech platform engineered by Jawad Iqbal",
+    techStack: ["Next.js", "TypeScript", "NestJS", "PostgreSQL", "Jenkins CI/CD"],
+  },
+  {
+    title: "Scaylar — Voice AI SaaS & 20K+ SKU Sync",
+    group: "enterprise",
+    category: "Voice AI & Commerce",
+    impact: "$1M+ ARR · 400K+ Visits · 20K+ Shopify SKUs",
+    des: "Scaled a MERN + Vapi real-time Voice AI SaaS to 400,000+ monthly visits and $1M+ ARR (AWS/PostgreSQL/Stripe), and led a bi-directional Shopify 20k+ SKU sync platform on GCP (~40% fewer failures, ~30% faster throughput, 99.9%+ uptime).",
+    src: projectThree,
+    alt: "Scaylar Voice AI SaaS and Shopify 20k SKU sync architected by Jawad Iqbal",
+    techStack: ["MERN", "Vapi Voice AI", "LangGraph", "GCP / AWS", "Shopify & Stripe"],
+  },
+  {
+    title: "Naomi Health & Rehab Flow",
+    group: "enterprise",
+    category: "Health-Tech SaaS",
+    impact: "Live Telehealth · Dynamic SOAP Documentation",
+    des: "Scalable healthcare platforms engineered at Xeven Solutions featuring online clinical consultations, patient bookings, Vonage video calls, and dynamic SOAP clinical documentation workflows.",
+    src: projectTwo,
+    alt: "Naomi Health and Rehab Flow platforms built by Jawad Iqbal",
+    techStack: ["React.js", "Node.js", "Express.js", "Vonage Video", "PostgreSQL"],
+  },
+  {
     title: "Jinnalyst — AI Talent Platform",
     group: "enterprise",
     category: "AI Platform",
@@ -103,9 +133,9 @@ const PROJECTS: PortfolioProject[] = [
   {
     title: "Zeal Driven — AI Doc Analyzer",
     group: "enterprise",
-    category: "AI & Fintech",
+    category: "AI & Document Ops",
     impact: "35% Better Document Comprehension · 300+ Page PDFs",
-    des: "Full-stack AI document intelligence platform enabling interactive Q&A over complex files, Stripe subscription billing, and automated 300+ page PDF export workflows.",
+    des: "Full-stack AI agreement and document intelligence platform enabling interactive Q&A over complex files, Stripe subscription billing, and automated 300+ page PDF export workflows.",
     src: projectOne,
     alt: "Zeal Driven AI Document Analyzer built by Jawad Iqbal",
     techStack: ["React.js", "Node.js", "Express.js", "Stripe", "PDF Generation"],
@@ -154,9 +184,15 @@ const PROJECTS: PortfolioProject[] = [
 ];
 
 const FILTERS: { id: ProjectFilter; label: string }[] = [
-  { id: "all", label: "All Projects (12)" },
-  { id: "ventures", label: "Live Products & SaaS (6)" },
-  { id: "enterprise", label: "AI, Healthcare & Client (6)" },
+  { id: "all", label: `All Projects (${PROJECTS.length})` },
+  {
+    id: "ventures",
+    label: `Live Products & SaaS (${PROJECTS.filter((p) => p.group === "ventures").length})`,
+  },
+  {
+    id: "enterprise",
+    label: `FinTech, AI & Enterprise (${PROJECTS.filter((p) => p.group === "enterprise").length})`,
+  },
 ];
 
 const Projects = () => {

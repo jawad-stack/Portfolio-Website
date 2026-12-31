@@ -1,87 +1,83 @@
 import {
-  SiExpress,
+  SiAmazons3,
+  SiCypress,
+  SiGooglecloud,
+  SiJenkins,
+  SiJest,
   SiMongodb,
+  SiMysql,
+  SiNestjs,
   SiNextdotjs,
   SiNodedotjs,
   SiOpenai,
   SiPostgresql,
   SiPrisma,
   SiReact,
+  SiShopify,
   SiSocketdotio,
   SiStripe,
-  SiTailwindcss,
   SiTypescript,
 } from "react-icons/si";
-import Card from "./Card";
 import Title from "./Title";
-import { FadeIn } from "./FadeIn";
+import Card from "./Card";
 
 const Feature = () => {
   return (
     <section
       id="features"
-      className="w-full py-20 border-b-[1px] border-b-gray-700"
+      className="w-full py-20 border-b-[1px] border-b-black"
     >
-      <FadeIn>
-        <Title title="Capabilities & Problems I Solve" des="What I Do" />
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 xl:gap-14">
-          <Card
-            title="Full-Stack Next.js & MERN Apps"
-            des="Building scalable React.js, Next.js 14–16, TypeScript, Node.js, Express, MongoDB, and PostgreSQL apps—cutting load times by 30%."
-            icons={[
-              <SiReact />,
-              <SiNextdotjs />,
-              <SiNodedotjs />,
-              <SiPostgresql />,
-            ]}
-          />
-          <Card
-            title="AI Integration & Agentic Systems"
-            des="Integrating Google Gemini, OpenAI, and LangGraph pipelines for chatbots, document Q&A, content studios, and natural-language SQL analytics."
-            icons={[<SiOpenai />, <SiTypescript />, <SiNextdotjs />, <SiPrisma />]}
-          />
-          <Card
-            title="Technical SEO, GEO & Web Vitals"
-            des="Engineering SSR/SSG/ISR architectures, Schema.org JSON-LD, llms.txt, sitemaps, and Core Web Vitals optimization for 90+ search visibility."
-            icons={[
-              <SiNextdotjs />,
-              <SiReact />,
-              <SiTailwindcss />,
-              <SiTypescript />,
-            ]}
-          />
-          <Card
-            title="Payments, Real-Time & APIs"
-            des="Integrating Stripe & Paddle billing, official OAuth 2.0, Socket.io, Vonage video, Meta Pixel attribution, WhatsApp flows, and 300+ page PDFs."
-            icons={[
-              <SiStripe />,
-              <SiSocketdotio />,
-              <SiNodedotjs />,
-              <SiExpress />,
-            ]}
-          />
-          <Card
-            title="Marketplaces & D2C Storefronts"
-            des="Shipping bilingual multi-sided service marketplaces and D2C e-commerce stores with Zustand/Redux state, inventory control, and conversion tracking."
-            icons={[
-              <SiReact />,
-              <SiMongodb />,
-              <SiTailwindcss />,
-              <SiPostgresql />,
-            ]}
-          />
-          <Card
-            title="Architecture, CMS & Mentorship"
-            des="Leading system design, Sanity/Strapi/Storyblok CMS integrations, Playwright E2E coverage, code reviews, and developer mentoring."
-            icons={[
-              <SiTypescript />,
-              <SiPrisma />,
-              <SiNodedotjs />,
-              <SiExpress />,
-            ]}
-          />
-        </div>
-      </FadeIn>
+      <Title title="Core Capabilities" des="What Jawad Iqbal Delivers" />
+      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 xl:gap-14">
+        <Card
+          title="Next.js, React & MERN Architecture"
+          des="Engineering production SaaS platforms, SSR/SSG web apps, and offline-first PWAs using React.js, Next.js, TypeScript, Node.js, and NestJS."
+          icons={[
+            <SiNextdotjs key="next" />,
+            <SiReact key="react" />,
+            <SiNodedotjs key="node" />,
+            <SiTypescript key="ts" />,
+          ]}
+        />
+        <Card
+          title="Enterprise FinTech & CI/CD"
+          des="Building multi-million-dollar supplier payment rails, J.P. Morgan banking integrations, idempotent webhooks, Stripe billing, and Jenkins pipelines."
+          icons={[
+            <SiStripe key="stripe" />,
+            <SiNestjs key="nest" />,
+            <SiJenkins key="jenkins" />,
+          ]}
+        />
+        <Card
+          title="Gen-AI Chat & Voice Agents"
+          des="Deploying real-time Vapi Voice AI agents and deterministic LangGraph / OpenAI workflows with strict schema validation and predictable fallbacks."
+          icons={[<SiOpenai key="openai" />, <SiSocketdotio key="socket" />]}
+        />
+        <Card
+          title="Bi-Directional Commerce Sync"
+          des="Designing high-throughput multi-supplier integrations synchronizing 20k+ SKUs with Shopify (~40% fewer failures, ~30% higher throughput)."
+          icons={[
+            <SiShopify key="shopify" />,
+            <SiPostgresql key="pg" />,
+            <SiPrisma key="prisma" />,
+          ]}
+        />
+        <Card
+          title="Databases & Cloud Scalability"
+          des="Tuning PostgreSQL, MySQL, and MongoDB for high traffic (400K+ monthly visits) alongside GCP, AWS S3 pipelines, and 99.9%+ uptime SLOs."
+          icons={[
+            <SiGooglecloud key="gcp" />,
+            <SiAmazons3 key="s3" />,
+            <SiMysql key="mysql" />,
+            <SiMongodb key="mongo" />,
+          ]}
+        />
+        <Card
+          title="Venture Delivery & QA Craft"
+          des="Shipping live startups at Hawkative Solutions backed by TDD with Jest and Cypress, clean domain modeling, and engineering team mentorship."
+          icons={[<SiJest key="jest" />, <SiCypress key="cypress" />]}
+        />
+      </div>
     </section>
   );
 };
