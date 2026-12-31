@@ -1,5 +1,6 @@
-import {  FaLinkedinIn, FaGithub } from "react-icons/fa";
 import { contactImg } from "../assets";
+import { SITE_CONFIG } from "../constants/seo";
+import SocialLinks from "./SocialLinks";
 
 const ContactLeft = () => {
   return (
@@ -7,46 +8,38 @@ const ContactLeft = () => {
       <img
         className="w-full h-64 object-cover rounded-lg mb-2"
         src={contactImg}
-        alt="contactImg"
+        alt="Contact Jawad Iqbal — Senior Software Engineer collaboration"
       />
       <div className="flex flex-col gap-4">
-        <h3 className="text-3xl font-bold text-white">Jawad Iqbal</h3>
-        <p className="text-lg font-normal text-gray-400">
-          MERN Stack (Frontend Heavy)
+        <h3 className="text-3xl font-bold text-white">
+          {SITE_CONFIG.fullName}
+        </h3>
+        <p className="text-lg font-normal text-designColor">
+          {SITE_CONFIG.primaryRole}
         </p>
-        <p className="text-base text-gray-400 tracking-wide">
-          Lorem ipsum, dolor sit amet consectetur adipisicing elit. Facilis
-          ipsam autem cumque, accusantium dicta odio.
+        <p className="text-base text-gray-300 tracking-wide leading-6">
+          Open to senior frontend, MERN stack, and full-stack Next.js
+          opportunities, technical consulting, and software collaborations.
         </p>
         <p className="text-base text-gray-400 flex items-center gap-2">
-          Phone: <span className="text-lightText">+92 340 1501493</span>
+          Location: <span className="text-lightText">{SITE_CONFIG.location}</span>
         </p>
         <p className="text-base text-gray-400 flex items-center gap-2">
-          Email: <a className="text-lightText" href="mailto:jawadiqbal962@gmail.com" target="_blank">jawadiqbal962@gmail.com</a>
+          Phone: <span className="text-lightText">{SITE_CONFIG.phone}</span>
+        </p>
+        <p className="text-base text-gray-400 flex items-center gap-2">
+          Email:{" "}
+          <a
+            className="text-lightText hover:text-designColor transition-colors"
+            href={`mailto:${SITE_CONFIG.email}`}
+          >
+            {SITE_CONFIG.email}
+          </a>
         </p>
       </div>
       <div className="flex flex-col gap-4">
-        <h2 className="text-base uppercase font-titleFont mb-4">Find me in</h2>
-        <div className="flex gap-4">
-            {/* <a href="https://www.youtube.com/@reactjsBD" target="_blank">
-              <span className="bannerIcon">
-                <FaYoutube />
-              </span>
-            </a> */}
-            <a
-              href="https://www.linkedin.com/in/jawadiqbal962/"
-              target="_blank"
-            >
-              <span className="bannerIcon">
-                <FaLinkedinIn />
-              </span>
-            </a>
-            <a href="https://github.com/jawad-stack" target="_blank">
-              <span className="bannerIcon">
-                <FaGithub />
-              </span>
-            </a>
-          </div>
+        <h2 className="text-base uppercase font-titleFont mb-2">Find me in</h2>
+        <SocialLinks />
       </div>
     </div>
   );

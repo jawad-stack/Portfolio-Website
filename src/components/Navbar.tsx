@@ -1,120 +1,106 @@
 import { useState } from "react";
-import { Link } from "react-scroll";
 import { FiMenu } from "react-icons/fi";
 import { MdClose } from "react-icons/md";
-import { FaFacebookF, FaYoutube, FaLinkedinIn } from "react-icons/fa";
 import { logo } from "../assets";
 import { navLinksdata } from "../constants";
+import { SITE_CONFIG } from "../constants/seo";
+import SocialLinks from "./SocialLinks";
 
 const Navbar = () => {
   const [showMenu, setShowMenu] = useState(false);
-  return (
-    <div className="w-full h-24 sticky top-0 z-50 backdrop-blur-2xl transition-colors bg-bodyColor/70 mx-auto flex justify-between items-center font-titleFont border-b-[1px] border-b-gray-600 px-4">
-      <div className="flex gap-2 items-center">
-        <img src={logo} alt="logo" width={65} height={65} className="rounded-full"/>
-        <h1 className="text-4xl font-bold text-white capitalize">Jawad Iqbal</h1>
 
-      </div>
-      <div>
-        <ul className="hidden mdl:inline-flex items-center gap-6 lg:gap-10">
+  return (
+    <header className="w-full h-24 sticky top-0 z-50 backdrop-blur-2xl transition-colors bg-bodyColor/80 mx-auto flex justify-between items-center font-titleFont border-b-[1px] border-b-gray-600 px-4">
+      <a
+        href="#home"
+        className="flex gap-3 items-center"
+        aria-label="Jawad Iqbal — Home"
+      >
+        <img
+          src={logo}
+          alt="Jawad Iqbal profile photo"
+          width={56}
+          height={56}
+          className="w-14 h-14 rounded-full object-cover"
+        />
+        <span className="text-2xl sm:text-3xl font-bold text-white capitalize">
+          {SITE_CONFIG.fullName}
+        </span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <ul className="hidden mdl:inline-flex items-center gap-4 lg:gap-7">
           {navLinksdata.map(({ _id, title, link }) => (
             <li
-              className="text-base font-normal text-gray-400 tracking-wide cursor-pointer hover:text-designColor duration-300"
+              className="text-sm lg:text-base font-normal text-gray-300 tracking-wide cursor-pointer hover:text-designColor duration-300"
               key={_id}
             >
-              <Link
-                activeClass="active"
-                to={link}
-                spy={true}
-                smooth={true}
-                offset={-70}
-                duration={500}
-              >
-                {title}
-              </Link>
+              <a href={`#${link}`}>{title}</a>
             </li>
           ))}
         </ul>
-        <span
+        <button
+          type="button"
           onClick={() => setShowMenu(!showMenu)}
+          aria-label="Open navigation menu"
+          aria-expanded={showMenu}
           className="text-xl mdl:hidden bg-black w-10 h-10 inline-flex items-center justify-center rounded-full text-designColor cursor-pointer"
         >
           <FiMenu />
-        </span>
+        </button>
         {showMenu && (
-          <div className="w-[80%] h-screen mdl:hidden overflow-scroll absolute top-0 left-0 bg-gray-900 p-4 scrollbar-hide">
+          <div className="w-[85%] max-w-sm h-screen mdl:hidden overflow-y-auto fixed top-0 left-0 bg-gray-900 p-5 scrollbar-hide z-50 shadow-2xl">
             <div className="flex flex-col gap-8 py-2 relative">
               <div>
-              <div className="flex gap-2 items-center">
-        <img src={logo} alt="logo" width={65} height={65} className="rounded-full"/>
-        <h1 className="text-4xl font-bold text-white capitalize">Jawad Iqbal</h1>
-
-      </div>
-                <p className="text-sm text-gray-400 mt-2">
-                  Lorem ipsum dolor sit, amet consectetur adipisicing elit.
-                  Earum soluta perspiciatis molestias enim cum repellat, magnam
-                  exercitationem distinctio aliquid nam.
+                <div className="flex gap-3 items-center">
+                  <img
+                    src={logo}
+                    alt="Jawad Iqbal profile photo"
+                    width={56}
+                    height={56}
+                    className="w-14 h-14 rounded-full object-cover"
+                  />
+                  <span className="text-2xl font-bold text-white capitalize">
+                    {SITE_CONFIG.fullName}
+                  </span>
+                </div>
+                <p className="text-sm text-gray-300 mt-3 leading-6">
+                  {SITE_CONFIG.primaryRole} based in {SITE_CONFIG.location}.
                 </p>
               </div>
               <ul className="flex flex-col gap-4">
                 {navLinksdata.map((item) => (
                   <li
                     key={item._id}
-                    className="text-base font-normal text-gray-400 tracking-wide cursor-pointer hover:text-designColor duration-300"
+                    className="text-base font-normal text-gray-300 tracking-wide cursor-pointer hover:text-designColor duration-300"
                   >
-                    <Link
+                    <a
+                      href={`#${item.link}`}
                       onClick={() => setShowMenu(false)}
-                      activeClass="active"
-                      to={item.link}
-                      spy={true}
-                      smooth={true}
-                      offset={-70}
-                      duration={500}
                     >
                       {item.title}
-                    </Link>
+                    </a>
                   </li>
                 ))}
               </ul>
               <div className="flex flex-col gap-4">
-                <h2 className="text-base uppercase font-titleFont mb-4">
+                <h2 className="text-base uppercase font-titleFont">
                   Find me in
                 </h2>
-                <div className="flex gap-4">
-                  <a href="https://www.youtube.com/@reactjsBD" target="_blank">
-                    <span className="bannerIcon">
-                      <FaYoutube />
-                    </span>
-                  </a>
-                  <a
-                    href="https://www.linkedin.com/in/noor-mohammad-ab2245193/"
-                    target="_blank"
-                  >
-                    <span className="bannerIcon">
-                      <FaLinkedinIn />
-                    </span>
-                  </a>
-                  <a
-                    href="https://www.facebook.com/Noorlalu143/"
-                    target="_blank"
-                  >
-                    <span className="bannerIcon">
-                      <FaFacebookF />
-                    </span>
-                  </a>
-                </div>
+                <SocialLinks compact />
               </div>
-              <span
+              <button
+                type="button"
+                aria-label="Close navigation menu"
                 onClick={() => setShowMenu(false)}
-                className="absolute top-4 right-4 text-gray-400 hover:text-designColor duration-300 text-2xl cursor-pointer"
+                className="absolute top-2 right-2 text-gray-400 hover:text-designColor duration-300 text-2xl cursor-pointer"
               >
                 <MdClose />
-              </span>
+              </button>
             </div>
           </div>
         )}
-      </div>
-    </div>
+      </nav>
+    </header>
   );
 };
 

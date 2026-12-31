@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jawad-iqbal.vercel.app/sitemap.xml

@@ -1,149 +1,122 @@
-import {  FaGithub, FaLinkedinIn } from "react-icons/fa";
 import { logo } from "../assets";
+import { navLinksdata } from "../constants";
+import { SITE_CONFIG, SOCIAL_PROFILES } from "../constants/seo";
 import { FadeIn } from "./FadeIn";
+import SocialLinks from "./SocialLinks";
+
+const FEATURED_REPOS = [
+  {
+    label: "Tactical Cricket Stats Engine",
+    href: "https://github.com/jawad-stack/cricket-stats",
+  },
+  {
+    label: "Organic Bazaar E-Commerce",
+    href: "https://github.com/jawad-stack/organicbazaar",
+  },
+  {
+    label: "LinkedIn Autopilot Platform",
+    href: "https://github.com/jawad-stack/social-media-automation",
+  },
+  {
+    label: "Mammoth Household Inventory",
+    href: "https://github.com/jawad-stack/house-thing-finder",
+  },
+  {
+    label: "Glare E-Commerce Platform",
+    href: "https://github.com/jawad-stack/glare_ecommerce",
+  },
+];
 
 const Footer = () => {
   return (
-    <FadeIn className="w-full py-20 h-auto border-b-[1px] border-b-black grid grid-cols-1 md:grid-cols-2 lgl:grid-cols-4 gap-8">
-      <div className="w-full h-full flex flex-col gap-8">
-      <div className="flex gap-2 items-center">
-        <img src={logo} alt="logo" width={65} height={65} className="rounded-full"/>
-        <h1 className="text-2xl font-bold text-white capitalize">Jawad Iqbal</h1>
-
-      </div>
-        <div className="flex gap-4">
-          {/* <a href="https://www.youtube.com/@reactjsBD" target="_blank">
-            <span className="bannerIcon">
-              <FaYoutube />
-            </span>
-          </a> */}
-          <a
-            href="https://www.linkedin.com/in/jawadiqbal962/"
-            target="_blank"
-          >
-            <span className="bannerIcon">
-              <FaLinkedinIn />
+    <footer className="w-full py-20 h-auto border-b-[1px] border-b-gray-800">
+      <FadeIn className="grid grid-cols-1 md:grid-cols-2 lgl:grid-cols-4 gap-8">
+        <div className="w-full h-full flex flex-col gap-6">
+          <a href="#home" className="flex gap-3 items-center">
+            <img
+              src={logo}
+              alt="Jawad Iqbal profile photo"
+              width={56}
+              height={56}
+              className="w-14 h-14 rounded-full object-cover"
+            />
+            <span className="text-2xl font-bold text-white capitalize">
+              {SITE_CONFIG.fullName}
             </span>
           </a>
-          <a href="https://github.com/jawad-stack" target="_blank">
-            <span className="bannerIcon">
-              <FaGithub />
-            </span>
-          </a>
+          <p className="text-sm text-gray-300 leading-6">
+            {SITE_CONFIG.primaryRole} based in {SITE_CONFIG.location}.
+          </p>
+          <SocialLinks compact />
         </div>
-      </div>
-      <div className="w-full h-full">
-        <h3 className="text-xl uppercase text-designColor tracking-wider">
-          Quick Link
-        </h3>
-        <ul className="flex flex-col gap-4 font-titleFont font-medium py-6 overflow-hidden">
-          <li>
-            <span className="w-full text-lg relative hover:text-designColor duration-300 group cursor-pointer">
-              About
-              <span className="w-full h-[1px] bg-designColor inline-flex absolute left-0 -bottom-1 -translate-x-[100%] group-hover:translate-x-0 transition-transform duration-300"></span>
-            </span>
-          </li>
-          <li>
-            <span className="w-full text-lg relative hover:text-designColor duration-300 group cursor-pointer">
-              Portfolio
-              <span className="w-full h-[1px] bg-designColor inline-flex absolute left-0 -bottom-1 -translate-x-[100%] group-hover:translate-x-0 transition-transform duration-300"></span>
-            </span>
-          </li>
-          <li>
-            <span className="w-full text-lg relative hover:text-designColor duration-300 group cursor-pointer">
-              Services
-              <span className="w-full h-[1px] bg-designColor inline-flex absolute left-0 -bottom-1 -translate-x-[100%] group-hover:translate-x-0 transition-transform duration-300"></span>
-            </span>
-          </li>
-          <li>
-            <span className="w-full text-lg relative hover:text-designColor duration-300 group cursor-pointer">
-              Blog
-              <span className="w-full h-[1px] bg-designColor inline-flex absolute left-0 -bottom-1 -translate-x-[100%] group-hover:translate-x-0 transition-transform duration-300"></span>
-            </span>
-          </li>
-          <li>
-            <span className="w-full text-lg relative hover:text-designColor duration-300 group cursor-pointer">
-              Contact
-              <span className="w-full h-[1px] bg-designColor inline-flex absolute left-0 -bottom-1 -translate-x-[100%] group-hover:translate-x-0 transition-transform duration-300"></span>
-            </span>
-          </li>
-        </ul>
-      </div>
-      <div className="w-full h-full">
-        <h3 className="text-xl uppercase text-designColor tracking-wider">
-          RESOURCES
-        </h3>
-        <ul className="flex flex-col gap-4 font-titleFont font-medium py-6 overflow-hidden">
-          <li>
-            <span className="w-full text-lg relative hover:text-designColor duration-300 group cursor-pointer">
-              Authentication
-              <span className="w-full h-[1px] bg-designColor inline-flex absolute left-0 -bottom-1 -translate-x-[100%] group-hover:translate-x-0 transition-transform duration-300"></span>
-            </span>
-          </li>
-          <li>
-            <span className="w-full text-lg relative hover:text-designColor duration-300 group cursor-pointer">
-              System Status
-              <span className="w-full h-[1px] bg-designColor inline-flex absolute left-0 -bottom-1 -translate-x-[100%] group-hover:translate-x-0 transition-transform duration-300"></span>
-            </span>
-          </li>
-          <li>
-            <span className="w-full text-lg relative hover:text-designColor duration-300 group cursor-pointer">
-              Terms of Service
-              <span className="w-full h-[1px] bg-designColor inline-flex absolute left-0 -bottom-1 -translate-x-[100%] group-hover:translate-x-0 transition-transform duration-300"></span>
-            </span>
-          </li>
-          <li>
-            <span className="w-full text-lg relative hover:text-designColor duration-300 group cursor-pointer">
-              Pricing
-              <span className="w-full h-[1px] bg-designColor inline-flex absolute left-0 -bottom-1 -translate-x-[100%] group-hover:translate-x-0 transition-transform duration-300"></span>
-            </span>
-          </li>
-          <li>
-            <span className="w-full text-lg relative hover:text-designColor duration-300 group cursor-pointer">
-              Over Right
-              <span className="w-full h-[1px] bg-designColor inline-flex absolute left-0 -bottom-1 -translate-x-[100%] group-hover:translate-x-0 transition-transform duration-300"></span>
-            </span>
-          </li>
-        </ul>
-      </div>
-      <div className="w-full h-full">
-        <h3 className="text-xl uppercase text-designColor tracking-wider">
-          DEVELOPERS
-        </h3>
-        <ul className="flex flex-col gap-4 font-titleFont font-medium overflow-hidden py-6">
-          <li>
-            <span className="w-full text-lg relative hover:text-designColor duration-300 group cursor-pointer">
-              Documentation
-              <span className="w-full h-[1px] bg-designColor inline-flex absolute left-0 -bottom-1 -translate-x-[100%] group-hover:translate-x-0 transition-transform duration-300"></span>
-            </span>
-          </li>
-          <li>
-            <span className="w-full text-lg relative hover:text-designColor duration-300 group cursor-pointer">
-              Authentication
-              <span className="w-full h-[1px] bg-designColor inline-flex absolute left-0 -bottom-1 -translate-x-[100%] group-hover:translate-x-0 transition-transform duration-300"></span>
-            </span>
-          </li>
-          <li>
-            <span className="w-full text-lg relative hover:text-designColor duration-300 group cursor-pointer">
-              API Reference
-              <span className="w-full h-[1px] bg-designColor inline-flex absolute left-0 -bottom-1 -translate-x-[100%] group-hover:translate-x-0 transition-transform duration-300"></span>
-            </span>
-          </li>
-          <li>
-            <span className="w-full text-lg relative hover:text-designColor duration-300 group cursor-pointer">
-              Support
-              <span className="w-full h-[1px] bg-designColor inline-flex absolute left-0 -bottom-1 -translate-x-[100%] group-hover:translate-x-0 transition-transform duration-300"></span>
-            </span>
-          </li>
-          <li>
-            <span className="w-full text-lg relative hover:text-designColor duration-300 group cursor-pointer">
-              Open Source
-              <span className="w-full h-[1px] bg-designColor inline-flex absolute left-0 -bottom-1 -translate-x-[100%] group-hover:translate-x-0 transition-transform duration-300"></span>
-            </span>
-          </li>
-        </ul>
-      </div>
-    </FadeIn>
+
+        <div className="w-full h-full">
+          <h3 className="text-xl uppercase text-designColor tracking-wider">
+            Quick Links
+          </h3>
+          <ul className="flex flex-col gap-3 font-titleFont font-medium py-5">
+            {navLinksdata.slice(0, 5).map((item) => (
+              <li key={item._id}>
+                <a
+                  href={`#${item.link}`}
+                  className="text-base text-gray-300 hover:text-designColor duration-300"
+                >
+                  {item.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="w-full h-full">
+          <h3 className="text-xl uppercase text-designColor tracking-wider">
+            Connect
+          </h3>
+          <ul className="flex flex-col gap-3 font-titleFont font-medium py-5">
+            {SOCIAL_PROFILES.map((profile) => (
+              <li key={profile.name}>
+                <a
+                  href={profile.url}
+                  target="_blank"
+                  rel="me noopener noreferrer"
+                  className="text-base text-gray-300 hover:text-designColor duration-300"
+                >
+                  {profile.name} ({profile.handle})
+                </a>
+              </li>
+            ))}
+            <li>
+              <a
+                href={`mailto:${SITE_CONFIG.email}`}
+                className="text-base text-gray-300 hover:text-designColor duration-300"
+              >
+                {SITE_CONFIG.email}
+              </a>
+            </li>
+          </ul>
+        </div>
+
+        <div className="w-full h-full">
+          <h3 className="text-xl uppercase text-designColor tracking-wider">
+            Repositories
+          </h3>
+          <ul className="flex flex-col gap-3 font-titleFont font-medium py-5">
+            {FEATURED_REPOS.map((repo) => (
+              <li key={repo.href}>
+                <a
+                  href={repo.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-base text-gray-300 hover:text-designColor duration-300"
+                >
+                  {repo.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </FadeIn>
+    </footer>
   );
 };
 

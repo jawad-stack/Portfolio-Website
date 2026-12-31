@@ -1,74 +1,89 @@
 import { useTypewriter, Cursor } from "react-simple-typewriter";
-import {  FaGithub, FaLinkedinIn, FaReact } from "react-icons/fa";
-import { 
-  // SiTailwindcss, SiFigma, SiNextdotjs, 
-  SiNodedotjs, SiExpress, SiMongodb } from "react-icons/si";
+import { FaReact } from "react-icons/fa";
+import {
+  SiExpress,
+  SiMongodb,
+  SiNextdotjs,
+  SiNodedotjs,
+  SiTypescript,
+} from "react-icons/si";
+import { SITE_CONFIG } from "../constants/seo";
 import { FadeIn } from "./FadeIn";
+import SocialLinks from "./SocialLinks";
 
 const LeftBanner = () => {
   const [text] = useTypewriter({
-    words: ["MERN Stack (Frontend Heavy).", "Software Engineer.", "React.js Developer."],
+    words: [
+      "React.js & Next.js Frontends.",
+      "Scalable MERN Stack Apps.",
+      "Node.js & Express APIs.",
+    ],
     loop: true,
     typeSpeed: 20,
     deleteSpeed: 10,
     delaySpeed: 2000,
   });
+
   return (
-    <FadeIn className="w-full lgl:w-1/2 flex flex-col gap-20 z-10">
+    <FadeIn immediate className="w-full lgl:w-1/2 flex flex-col gap-12 z-10">
       <div className="flex flex-col gap-5">
-        <h4 className=" text-lg font-normal">WELCOME TO MY WORLD</h4>
-        <h1 className="text-6xl font-bold text-white">
-          Hi, I'm <span className="text-designColor capitalize">Jawad Iqbal</span>
+        <p className="text-sm uppercase tracking-[3px] text-designColor font-medium">
+          Welcome to my portfolio
+        </p>
+        <h1 className="text-4xl sm:text-5xl lgl:text-6xl font-bold text-white leading-tight">
+          Hi, I&apos;m{" "}
+          <span className="text-designColor">{SITE_CONFIG.fullName}</span>
+          <span className="block text-2xl sm:text-3xl lgl:text-4xl font-semibold text-gray-200 mt-3">
+            {SITE_CONFIG.primaryRole}
+          </span>
         </h1>
-        <h2 className="text-4xl font-bold text-white">
-          a <span>{text}</span>
+        <h2 className="text-xl sm:text-2xl font-bold text-gray-300 min-h-[2rem]">
+          Specializing in <span>{text || "React.js, Next.js & Node.js."}</span>
           <Cursor cursorStyle="|" cursorColor="#ff014f" />
         </h2>
-        <p className="text-base font-bodyFont leading-6 tracking-wider">
-        Specialized in JavaScript and ReactJS, with additional experience in ExpressJS and Node.js. My expertise includes developing dynamic web applications, creating scalable backend systems, and implementing user-friendly interfaces. I excel at leveraging advanced technologies to build robust and efficient solutions, ensuring high-quality outcomes.
+        <p className="text-base font-bodyFont leading-7 tracking-wide text-gray-300">
+          Based in {SITE_CONFIG.location} and currently working at{" "}
+          {SITE_CONFIG.company}, Jawad Iqbal builds dynamic React.js and Next.js
+          web applications, scalable Node.js and Express.js backend APIs, and
+          high-performing MongoDB and TypeScript solutions.
         </p>
       </div>
-      <div className="flex flex-col xl:flex-row gap-6 lgl:gap-0 justify-between">
+      <div className="flex flex-col xl:flex-row gap-6 lgl:gap-4 justify-between">
         <div>
           <h2 className="text-base uppercase font-titleFont mb-4">
             Find me in
           </h2>
-          <div className="flex gap-4 pointer-events-auto">
-            {/* <a href="https://www.youtube.com/@reactjsBD" target="_blank">
-              <span className="bannerIcon">
-                <FaYoutube />
-              </span>
-            </a> */}
-            <a
-              href="https://www.linkedin.com/in/jawadiqbal962/"
-              target="_blank"
-            >
-              <span className="bannerIcon">
-                <FaLinkedinIn />
-              </span>
-            </a>
-            <a href="https://github.com/jawad-stack" target="_blank">
-              <span className="bannerIcon">
-                <FaGithub />
-              </span>
-            </a>
-          </div>
+          <SocialLinks />
         </div>
         <div>
           <h2 className="text-base uppercase font-titleFont mb-4">
-            BEST SKILL ON
+            Best Skill On
           </h2>
-          <div className="flex gap-4">
-            <span className="bannerIcon">
+          <div className="flex flex-wrap gap-4">
+            <span className="bannerIcon" title="React.js" aria-label="React.js">
               <FaReact />
             </span>
-            <span className="bannerIcon">
+            <span className="bannerIcon" title="Next.js" aria-label="Next.js">
+              <SiNextdotjs />
+            </span>
+            <span
+              className="bannerIcon"
+              title="TypeScript"
+              aria-label="TypeScript"
+            >
+              <SiTypescript />
+            </span>
+            <span className="bannerIcon" title="Node.js" aria-label="Node.js">
               <SiNodedotjs />
             </span>
-            <span className="bannerIcon">
+            <span
+              className="bannerIcon"
+              title="Express.js"
+              aria-label="Express.js"
+            >
               <SiExpress />
             </span>
-            <span className="bannerIcon">
+            <span className="bannerIcon" title="MongoDB" aria-label="MongoDB">
               <SiMongodb />
             </span>
           </div>
