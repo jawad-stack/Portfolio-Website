@@ -20,17 +20,21 @@ const About = () => {
               src={logo}
               width={512}
               height={512}
-              alt="Jawad Iqbal profile photo — Senior Software Engineer in Lahore, Pakistan"
+              alt="Jawad Iqbal profile photo — Senior Full Stack MERN and AI Engineer in Lahore, Pakistan"
               className="w-full aspect-square object-cover rounded-lg"
             />
             <div className="flex flex-col gap-2 text-sm text-gray-300">
               <p>
                 <span className="text-gray-400">Name:</span>{" "}
-                <strong className="text-white">{SITE_CONFIG.fullName}</strong>
+                <strong className="text-white">
+                  {SITE_CONFIG.alternateName}
+                </strong>
               </p>
               <p>
                 <span className="text-gray-400">Role:</span>{" "}
-                <span className="text-white">{SITE_CONFIG.primaryRole}</span>
+                <span className="text-white">
+                  Senior Full Stack (MERN + AI) Engineer
+                </span>
               </p>
               <p>
                 <span className="text-gray-400">Experience:</span>{" "}
@@ -45,7 +49,13 @@ const About = () => {
               <p>
                 <span className="text-gray-400">Previous:</span>{" "}
                 <span className="text-white">
-                  {SITE_CONFIG.previousCompanies}
+                  Scaylar Technologies, Xeven Solutions, Glare &amp; Altegon
+                </span>
+              </p>
+              <p>
+                <span className="text-gray-400">Community:</span>{" "}
+                <span className="text-white">
+                  {SITE_CONFIG.linkedinFollowers} LinkedIn Followers
                 </span>
               </p>
               <p>
@@ -66,46 +76,43 @@ const About = () => {
               id="about-heading"
               className="text-2xl md:text-3xl font-bold text-white font-titleFont"
             >
-              Full-Stack Next.js, MERN &amp; AI Product Engineering
+              Systems That Scale, Automate Operations &amp; Drive Revenue
             </h3>
             <p className="text-base text-gray-300 leading-7">
-              <strong>Jawad Iqbal</strong> (Muhammad Jawad Iqbal) is a{" "}
-              <strong>Senior Software Engineer &amp; MERN Stack Developer</strong>{" "}
-              based in <strong>Lahore, Pakistan</strong>, with more than five
-              years of experience designing, building, and scaling production
-              web applications, SaaS products, and AI-powered platforms.
+              <strong>Jawad Iqbal</strong> ({SITE_CONFIG.alternateName}) is a{" "}
+              <strong>Senior Full-Stack (MERN + AI) Engineer</strong> based in{" "}
+              <strong>Lahore, Pakistan</strong>, with five years of experience
+              operating at the intersection of high-performance web architecture
+              and Generative AI.
             </p>
             <p className="text-base text-gray-300 leading-7">
-              With deep specialization in <strong>React.js</strong>,{" "}
-              <strong>Next.js (14–16)</strong>, <strong>TypeScript</strong>, and{" "}
-              <strong>Tailwind CSS</strong> on the frontend—paired with{" "}
-              <strong>Node.js</strong>, <strong>Express.js</strong>,{" "}
-              <strong>PostgreSQL (Neon)</strong>, <strong>MongoDB</strong>,{" "}
-              <strong>Prisma / Drizzle ORM</strong>, and{" "}
-              <strong>Google Gemini &amp; LangGraph</strong> on the
-              backend—Jawad Iqbal delivers fast, accessible, and SEO/GEO-ready
-              digital systems end to end.
+              For high-growth engineering teams, <strong>Jawad Iqbal</strong>{" "}
+              brings deep ownership across <strong>React.js</strong>,{" "}
+              <strong>Next.js</strong>, <strong>TypeScript</strong>,{" "}
+              <strong>Node.js</strong>, <strong>NestJS</strong>,{" "}
+              <strong>Express.js</strong>, <strong>PostgreSQL</strong>, and{" "}
+              <strong>MongoDB</strong>—shipping secure APIs, deterministic AI
+              workflows (<strong>LangGraph</strong>,{" "}
+              <strong>Google Gemini</strong>, <strong>OpenAI</strong>), and
+              real-time Voice AI (<strong>Vapi</strong>) without breaking core
+              codebases.
             </p>
             <p className="text-base text-gray-300 leading-7">
-              After earning his Bachelor of Science in Software Engineering from{" "}
-              <strong>International Islamic University, Islamabad</strong>, Jawad
-              Iqbal engineered web platforms at <strong>Altegon</strong> and led
-              enterprise AI and healthcare delivery at{" "}
-              <strong>Xeven Solutions</strong> (including Jinnalyst, Zeal Driven,
-              Innotech AI Doctor, Buch International Hospital, Rehab Flow, and
-              Pindogo). Today, he builds full-stack AI systems at{" "}
-              <strong>Mammoth-AI Pvt Ltd</strong> and operates{" "}
-              <strong>Hawkative Solutions</strong>—powering live ventures
-              including <strong>Murammatwala</strong>,{" "}
-              <strong>PostCadence (LinkedIn Autopilot)</strong>,{" "}
-              <strong>Tactical Cricket Stats Engine</strong>,{" "}
-              <strong>StayGuide AI</strong>, and{" "}
-              <strong>Organic Bazaar</strong>.
+              Currently a <strong>Senior Full Stack Engineer</strong> at{" "}
+              <strong>Mammoth-AI</strong> (building multi-million-dollar
+              enterprise fintech integrations with J.P. Morgan and automated
+              extraction workflows), he previously led architecture at{" "}
+              <strong>Scaylar Technologies</strong> (scaling an AI SaaS to
+              400,000+ monthly visits and $1M+ ARR plus a 20k+ SKU Shopify sync
+              platform) and delivered AI &amp; healthcare products at{" "}
+              <strong>Xeven Solutions</strong>, <strong>Glare Technologies</strong>,
+              and <strong>Altegon</strong>—while operating ventures at{" "}
+              <strong>Hawkative Solutions</strong>.
             </p>
 
             <div>
               <h4 className="text-sm uppercase tracking-wider text-designColor font-titleFont mb-3">
-                Core Technologies
+                The Tech Engine
               </h4>
               <ul className="flex flex-wrap gap-2">
                 {CORE_SKILLS.map((skill) => (

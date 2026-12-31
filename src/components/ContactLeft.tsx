@@ -18,15 +18,21 @@ const ContactLeft = () => {
           {SITE_CONFIG.primaryRole}
         </p>
         <p className="text-base text-gray-300 tracking-wide leading-6">
-          Senior Software Engineer at {SITE_CONFIG.company} and operator of{" "}
-          {SITE_CONFIG.venture}. Open to full-stack Next.js/MERN builds, AI
-          integrations, and technical SEO consulting.
+          Senior Full Stack Engineer at {SITE_CONFIG.company} and operator of{" "}
+          {SITE_CONFIG.venture}. Available for senior engineering roles, Gen-AI
+          Chat &amp; Voice Agent builds, and architecture consulting.
         </p>
         <p className="text-base text-gray-400 flex items-center gap-2">
           Location: <span className="text-lightText">{SITE_CONFIG.location}</span>
         </p>
         <p className="text-base text-gray-400 flex items-center gap-2">
-          Phone: <span className="text-lightText">{SITE_CONFIG.phone}</span>
+          Phone:{" "}
+          <a
+            className="text-lightText hover:text-designColor transition-colors"
+            href="tel:+923149622724"
+          >
+            {SITE_CONFIG.phone}
+          </a>
         </p>
         <p className="text-base text-gray-400 flex items-center gap-2">
           Email:{" "}

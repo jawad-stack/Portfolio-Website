@@ -13,18 +13,18 @@ import SocialLinks from "./SocialLinks";
 
 const HERO_METRICS = [
   { value: "5+", label: "Years Experience" },
-  { value: "15+", label: "Projects Delivered" },
-  { value: "30%", label: "Faster Load Times" },
-  { value: "90+", label: "Technical SEO / GEO" },
+  { value: "400K+", label: "Monthly Visits Scaled" },
+  { value: "20K+", label: "SKUs Synced Real-Time" },
+  { value: "9.5K+", label: "LinkedIn Followers" },
 ];
 
 const LeftBanner = () => {
   const [text] = useTypewriter({
     words: [
+      "MERN + AI Systems & Voice Agents.",
       "Next.js, React.js & TypeScript.",
-      "Scalable MERN & PostgreSQL Apps.",
-      "Google Gemini & LangGraph AI.",
-      "Technical SEO & Core Web Vitals.",
+      "Node.js, NestJS & PostgreSQL.",
+      "Technical SEO & High-Scale SaaS.",
     ],
     loop: true,
     typeSpeed: 20,
@@ -36,7 +36,7 @@ const LeftBanner = () => {
     <FadeIn immediate className="w-full lgl:w-1/2 flex flex-col gap-10 z-10">
       <div className="flex flex-col gap-5">
         <p className="text-sm uppercase tracking-[3px] text-designColor font-medium">
-          Welcome to my portfolio
+          FullStack (MERN + AI) Engineer
         </p>
         <h1 className="text-4xl sm:text-5xl lgl:text-6xl font-bold text-white leading-tight">
           Hi, I&apos;m{" "}
@@ -46,16 +46,16 @@ const LeftBanner = () => {
           </span>
         </h1>
         <h2 className="text-xl sm:text-2xl font-bold text-gray-300 min-h-[2rem]">
-          Specializing in{" "}
-          <span>{text || "Next.js, React.js, Node.js & AI."}</span>
+          Building{" "}
+          <span>{text || "Gen-AI Chat, Voice Agents & Scalable Web Apps."}</span>
           <Cursor cursorStyle="|" cursorColor="#ff014f" />
         </h2>
         <p className="text-base font-bodyFont leading-7 tracking-wide text-gray-300">
-          Based in {SITE_CONFIG.location} with 5+ years of experience across{" "}
-          {SITE_CONFIG.company}, {SITE_CONFIG.previousCompanies}, and{" "}
-          {SITE_CONFIG.venture}, Jawad Iqbal builds production React.js and
-          Next.js web applications, Node.js and Express APIs, PostgreSQL and
-          MongoDB data architectures, and applied Google Gemini AI platforms.
+          Based in {SITE_CONFIG.location} with 5+ years of production experience
+          across {SITE_CONFIG.company}, Scaylar Technologies, Xeven Solutions,
+          and {SITE_CONFIG.venture}, Muhammad Jawad Iqbal architects enterprise
+          fintech, 400k+ monthly-visit AI SaaS platforms, and Gen-AI Chat &amp;
+          Voice Agents that scale customer engagement.
         </p>
       </div>
 
