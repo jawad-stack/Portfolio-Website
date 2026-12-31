@@ -18,8 +18,9 @@ const ContactLeft = () => {
           {SITE_CONFIG.primaryRole}
         </p>
         <p className="text-base text-gray-300 tracking-wide leading-6">
-          Open to senior frontend, MERN stack, and full-stack Next.js
-          opportunities, technical consulting, and software collaborations.
+          Senior Software Engineer at {SITE_CONFIG.company} and operator of{" "}
+          {SITE_CONFIG.venture}. Open to full-stack Next.js/MERN builds, AI
+          integrations, and technical SEO consulting.
         </p>
         <p className="text-base text-gray-400 flex items-center gap-2">
           Location: <span className="text-lightText">{SITE_CONFIG.location}</span>

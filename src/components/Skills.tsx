@@ -7,19 +7,19 @@ interface SkillBar {
 }
 
 const FRONTEND_SKILLS: SkillBar[] = [
-  { name: "React.js", level: "95%", widthClass: "w-[95%]" },
-  { name: "Next.js", level: "85%", widthClass: "w-[85%]" },
-  { name: "TypeScript & JavaScript", level: "95%", widthClass: "w-[95%]" },
-  { name: "HTML5 & Semantic Markup", level: "95%", widthClass: "w-[95%]" },
-  { name: "CSS3 & Tailwind CSS", level: "90%", widthClass: "w-[90%]" },
+  { name: "React.js & Next.js (14–16)", level: "95%", widthClass: "w-[95%]" },
+  { name: "TypeScript & JavaScript (ES6+)", level: "95%", widthClass: "w-[95%]" },
+  { name: "HTML5, CSS3 & Tailwind CSS", level: "95%", widthClass: "w-[95%]" },
+  { name: "Redux Toolkit, Zustand & PWA", level: "90%", widthClass: "w-[90%]" },
+  { name: "Technical SEO, GEO & Core Web Vitals", level: "90%", widthClass: "w-[90%]" },
 ];
 
-const MERN_SKILLS: SkillBar[] = [
-  { name: "React.js", level: "95%", widthClass: "w-[95%]" },
-  { name: "Node.js", level: "90%", widthClass: "w-[90%]" },
-  { name: "Express.js", level: "90%", widthClass: "w-[90%]" },
-  { name: "MongoDB & PostgreSQL", level: "85%", widthClass: "w-[85%]" },
-  { name: "JavaScript (ES6+)", level: "95%", widthClass: "w-[95%]" },
+const BACKEND_AI_SKILLS: SkillBar[] = [
+  { name: "Node.js & Express.js", level: "90%", widthClass: "w-[90%]" },
+  { name: "PostgreSQL (Neon), Prisma & Drizzle", level: "88%", widthClass: "w-[88%]" },
+  { name: "MongoDB & Mongoose", level: "85%", widthClass: "w-[85%]" },
+  { name: "Google Gemini, OpenAI & LangGraph", level: "88%", widthClass: "w-[88%]" },
+  { name: "REST APIs, OAuth 2.0, Stripe & Paddle", level: "90%", widthClass: "w-[90%]" },
 ];
 
 const SkillColumn = ({
@@ -63,8 +63,11 @@ const Skills = () => {
       animate={{ opacity: 1, transition: { duration: 0.5 } }}
       className="w-full flex flex-col lgl:flex-row gap-10 lgl:gap-20"
     >
-      <SkillColumn heading="Frontend Skills" skills={FRONTEND_SKILLS} />
-      <SkillColumn heading="MERN Stack Skills" skills={MERN_SKILLS} />
+      <SkillColumn heading="Frontend & SEO Skills" skills={FRONTEND_SKILLS} />
+      <SkillColumn
+        heading="Backend, Database & AI Skills"
+        skills={BACKEND_AI_SKILLS}
+      />
     </motion.div>
   );
 };

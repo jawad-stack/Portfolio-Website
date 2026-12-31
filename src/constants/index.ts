@@ -31,11 +31,16 @@ export const navLinksdata = [
   },
   {
     _id: 1007,
+    title: "Blog",
+    link: "/blog",
+  },
+  {
+    _id: 1008,
     title: "Connect",
     link: "connect",
   },
   {
-    _id: 1008,
+    _id: 1009,
     title: "Contact",
     link: "contact",
   },

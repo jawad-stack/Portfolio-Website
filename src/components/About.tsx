@@ -34,7 +34,19 @@ const About = () => {
               </p>
               <p>
                 <span className="text-gray-400">Experience:</span>{" "}
-                <span className="text-white">4+ Years (Xeven Solutions)</span>
+                <span className="text-white">5+ Years (15+ Projects)</span>
+              </p>
+              <p>
+                <span className="text-gray-400">Current:</span>{" "}
+                <span className="text-white">
+                  {SITE_CONFIG.company} &amp; {SITE_CONFIG.venture}
+                </span>
+              </p>
+              <p>
+                <span className="text-gray-400">Previous:</span>{" "}
+                <span className="text-white">
+                  {SITE_CONFIG.previousCompanies}
+                </span>
               </p>
               <p>
                 <span className="text-gray-400">Location:</span>{" "}
@@ -50,32 +62,45 @@ const About = () => {
           </div>
 
           <div className="lgl:col-span-8 bg-gradient-to-r from-[#0B1120] to-[#131b2e] p-6 md:p-8 rounded-lg shadow-shadowOne border border-gray-800 flex flex-col gap-6">
-            <h3 id="about-heading" className="text-2xl md:text-3xl font-bold text-white font-titleFont">
-              Full-Stack React, Next.js &amp; Node.js Engineering
+            <h3
+              id="about-heading"
+              className="text-2xl md:text-3xl font-bold text-white font-titleFont"
+            >
+              Full-Stack Next.js, MERN &amp; AI Product Engineering
             </h3>
             <p className="text-base text-gray-300 leading-7">
-              <strong>Jawad Iqbal</strong> is a{" "}
+              <strong>Jawad Iqbal</strong> (Muhammad Jawad Iqbal) is a{" "}
               <strong>Senior Software Engineer &amp; MERN Stack Developer</strong>{" "}
-              based in <strong>Lahore, Pakistan</strong>, with more than four
+              based in <strong>Lahore, Pakistan</strong>, with more than five
               years of experience designing, building, and scaling production
-              web applications.
+              web applications, SaaS products, and AI-powered platforms.
             </p>
             <p className="text-base text-gray-300 leading-7">
               With deep specialization in <strong>React.js</strong>,{" "}
-              <strong>Next.js</strong>, <strong>TypeScript</strong>, and{" "}
-              <strong>JavaScript</strong> on the frontend—paired with{" "}
+              <strong>Next.js (14–16)</strong>, <strong>TypeScript</strong>, and{" "}
+              <strong>Tailwind CSS</strong> on the frontend—paired with{" "}
               <strong>Node.js</strong>, <strong>Express.js</strong>,{" "}
-              <strong>MongoDB</strong>, and <strong>PostgreSQL</strong> on the
-              backend—Jawad Iqbal delivers fast, accessible, and SEO-friendly
-              digital products from end to end.
+              <strong>PostgreSQL (Neon)</strong>, <strong>MongoDB</strong>,{" "}
+              <strong>Prisma / Drizzle ORM</strong>, and{" "}
+              <strong>Google Gemini &amp; LangGraph</strong> on the
+              backend—Jawad Iqbal delivers fast, accessible, and SEO/GEO-ready
+              digital systems end to end.
             </p>
             <p className="text-base text-gray-300 leading-7">
-              After earning a Bachelor of Science in Software Engineering from
-              International Islamic University, Islamabad, Jawad Iqbal worked as
-              a Software Engineer at Altegon before advancing to Senior Software
-              Engineer at Xeven Solutions. Today, he focuses on clean software
-              architecture, responsive UI systems, RESTful API design, and
-              AI-assisted web workflows.
+              After earning his Bachelor of Science in Software Engineering from{" "}
+              <strong>International Islamic University, Islamabad</strong>, Jawad
+              Iqbal engineered web platforms at <strong>Altegon</strong> and led
+              enterprise AI and healthcare delivery at{" "}
+              <strong>Xeven Solutions</strong> (including Jinnalyst, Zeal Driven,
+              Innotech AI Doctor, Buch International Hospital, Rehab Flow, and
+              Pindogo). Today, he builds full-stack AI systems at{" "}
+              <strong>Mammoth-AI Pvt Ltd</strong> and operates{" "}
+              <strong>Hawkative Solutions</strong>—powering live ventures
+              including <strong>Murammatwala</strong>,{" "}
+              <strong>PostCadence (LinkedIn Autopilot)</strong>,{" "}
+              <strong>Tactical Cricket Stats Engine</strong>,{" "}
+              <strong>StayGuide AI</strong>, and{" "}
+              <strong>Organic Bazaar</strong>.
             </p>
 
             <div>

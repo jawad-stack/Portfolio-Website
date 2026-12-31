@@ -8,54 +8,114 @@ const distDir = path.join(rootDir, "dist");
 const ssrDir = path.join(rootDir, "dist-ssr");
 const templatePath = path.join(distDir, "index.html");
 const serverEntryPath = path.join(ssrDir, "entry-server.js");
+const postsJsonPath = path.join(rootDir, "src", "data", "blog", "posts.json");
+
+const SITE_URL = "https://jawad-iqbal.vercel.app";
+
+function escapeHtml(value = "") {
+  return String(value)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function buildRouteHeadHtml(baseTemplate, { title, description, canonicalUrl, ogType = "website", extraSchemas = [] }) {
+  let html = baseTemplate;
+
+  html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${escapeHtml(title)}</title>`);
+  html = html.replace(
+    /<meta\s+name="description"\s+content="[\s\S]*?"\s*\/>/i,
+    `<meta name="description" content="${escapeHtml(description)}" />`
+  );
+  html = html.replace(
+    /<link\s+rel="canonical"\s+href="[\s\S]*?"\s*\/>/i,
+    `<link rel="canonical" href="${escapeHtml(canonicalUrl)}" />`
+  );
+  html = html.replace(
+    /<meta\s+property="og:type"\s+content="[\s\S]*?"\s*\/>/i,
+    `<meta property="og:type" content="${escapeHtml(ogType)}" />`
+  );
+  html = html.replace(
+    /<meta\s+property="og:title"\s+content="[\s\S]*?"\s*\/>/i,
+    `<meta property="og:title" content="${escapeHtml(title)}" />`
+  );
+  html = html.replace(
+    /<meta\s+property="og:description"\s+content="[\s\S]*?"\s*\/>/i,
+    `<meta property="og:description" content="${escapeHtml(description)}" />`
+  );
+  html = html.replace(
+    /<meta\s+property="og:url"\s+content="[\s\S]*?"\s*\/>/i,
+    `<meta property="og:url" content="${escapeHtml(canonicalUrl)}" />`
+  );
+  html = html.replace(
+    /<meta\s+name="twitter:title"\s+content="[\s\S]*?"\s*\/>/i,
+    `<meta name="twitter:title" content="${escapeHtml(title)}" />`
+  );
+  html = html.replace(
+    /<meta\s+name="twitter:description"\s+content="[\s\S]*?"\s*\/>/i,
+    `<meta name="twitter:description" content="${escapeHtml(description)}" />`
+  );
+
+  if (extraSchemas.length > 0) {
+    const schemaScripts = extraSchemas
+      .map(
+        (schema) =>
+          `    <script type="application/ld+json">${JSON.stringify(schema).replace(/</g, "\\u003c")}</script>`
+      )
+      .join("\n");
+    html = html.replace("</head>", `${schemaScripts}\n  </head>`);
+  }
+
+  return html;
+}
 
 try {
   const { render } = await import(pathToFileURL(serverEntryPath).href);
-  const appHtml = render();
   const template = fs.readFileSync(templatePath, "utf8");
 
   if (!template.includes("<!--app-html-->")) {
     throw new Error("Expected <!--app-html--> placeholder in dist/index.html");
   }
 
-  const finalHtml = template.replace("<!--app-html-->", appHtml);
+  // 1. Prerender homepage "/"
+  const homeAppHtml = render("/");
+  const finalHomeHtml = template.replace("<!--app-html-->", homeAppHtml);
 
-  // Parse and validate JSON-LD blocks
   const schemaMatches = [
-    ...finalHtml.matchAll(
+    ...finalHomeHtml.matchAll(
       /<script type="application\/ld\+json">([\s\S]*?)<\/script>/g
     ),
   ];
   const parsedSchemas = schemaMatches.map((match) => JSON.parse(match[1]));
   const personSchema = parsedSchemas.find((s) => s["@type"] === "Person");
 
-  // Verify critical SEO, schema, and crawlability output
-  const h1Matches = finalHtml.match(/<h1\b/gi) ?? [];
+  const h1Matches = finalHomeHtml.match(/<h1\b/gi) ?? [];
   const requiredChecks = [
     { label: "Exactly one <h1> tag", ok: h1Matches.length === 1 },
     {
       label: "Jawad Iqbal and title in <h1>",
       ok: /<h1[^>]*>[\s\S]*Jawad Iqbal[\s\S]*Senior Software Engineer[\s\S]*<\/h1>/i.test(
-        finalHtml
+        finalHomeHtml
       ),
     },
     {
       label: "About Jawad Iqbal section",
-      ok: finalHtml.includes("About Jawad Iqbal"),
+      ok: finalHomeHtml.includes("About Jawad Iqbal"),
     },
     {
       label: "Connect with Me section",
-      ok: finalHtml.includes("Connect with Me"),
+      ok: finalHomeHtml.includes("Connect with Me"),
     },
     {
       label: "Experience & Education in initial HTML",
       ok:
-        finalHtml.includes("Xeven Solutions") &&
-        finalHtml.includes("BS in Software Engineering"),
+        finalHomeHtml.includes("Xeven Solutions") &&
+        finalHomeHtml.includes("BS in Software Engineering"),
     },
     {
       label: "Canonical URL",
-      ok: finalHtml.includes(
+      ok: finalHomeHtml.includes(
         'rel="canonical" href="https://jawad-iqbal.vercel.app/"'
       ),
     },
@@ -70,19 +130,19 @@ try {
     },
     {
       label: "rel=me social links",
-      ok: finalHtml.includes('rel="me noopener noreferrer"'),
+      ok: finalHomeHtml.includes('rel="me noopener noreferrer"'),
     },
     {
       label: "No hidden opacity:0 sections in SSR HTML",
-      ok: !finalHtml.includes("opacity:0"),
+      ok: !finalHomeHtml.includes("opacity:0"),
     },
     {
       label: "No Noor Mohammad remnant",
-      ok: !/noor\s*mohammad|noorjsdivs|reactjsbd|noorlalu/i.test(finalHtml),
+      ok: !/noor\s*mohammad|noorjsdivs|reactjsbd|noorlalu/i.test(finalHomeHtml),
     },
     {
       label: "No Lorem ipsum remnant",
-      ok: !/lorem\s+ipsum/i.test(finalHtml),
+      ok: !/lorem\s+ipsum/i.test(finalHomeHtml),
     },
   ];
 
@@ -103,12 +163,122 @@ try {
     }
   }
 
-  fs.writeFileSync(templatePath, finalHtml, "utf8");
+  fs.writeFileSync(templatePath, finalHomeHtml, "utf8");
+
+  // 2. Prerender "/blog" and every "/blog/<slug>" page
+  const posts = fs.existsSync(postsJsonPath)
+    ? JSON.parse(fs.readFileSync(postsJsonPath, "utf8"))
+    : [];
+
+  const blogDir = path.join(distDir, "blog");
+  fs.mkdirSync(blogDir, { recursive: true });
+  const blogIndexHtml = buildRouteHeadHtml(template, {
+    title: "Engineering Blog — Jawad Iqbal",
+    description:
+      "Technical engineering articles by Jawad Iqbal on React, Next.js, Node.js, MERN architecture, PostgreSQL, and practical AI agents.",
+    canonicalUrl: `${SITE_URL}/blog`,
+    extraSchemas: [
+      {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        name: "Engineering Blog — Jawad Iqbal",
+        url: `${SITE_URL}/blog`,
+        author: { "@id": `${SITE_URL}/#person` },
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog` },
+        ],
+      },
+    ],
+  }).replace("<!--app-html-->", render("/blog"));
+  fs.writeFileSync(path.join(blogDir, "index.html"), blogIndexHtml, "utf8");
+
+  for (const post of posts) {
+    if (!post?.slug) continue;
+    const postUrl = `${SITE_URL}/blog/${post.slug}`;
+    const postSchemas = [
+      {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        headline: post.title,
+        description: post.description,
+        datePublished: post.publishedAt,
+        dateModified: post.updatedAt || post.publishedAt,
+        url: postUrl,
+        mainEntityOfPage: postUrl,
+        author: {
+          "@type": "Person",
+          "@id": `${SITE_URL}/#person`,
+          name: post.authorName || "Jawad Iqbal",
+          url: `${SITE_URL}/`,
+        },
+        publisher: {
+          "@type": "Person",
+          "@id": `${SITE_URL}/#person`,
+          name: "Jawad Iqbal",
+        },
+        keywords: Array.isArray(post.tags) ? post.tags.join(", ") : "",
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 2, name: "Blog", item: `${SITE_URL}/blog` },
+          { "@type": "ListItem", position: 3, name: post.title, item: postUrl },
+        ],
+      },
+    ];
+
+    if (Array.isArray(post.faq) && post.faq.length > 0) {
+      postSchemas.push({
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: post.faq.map((item) => ({
+          "@type": "Question",
+          name: item.q,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: item.a,
+          },
+        })),
+      });
+    }
+
+    const postDir = path.join(blogDir, post.slug);
+    fs.mkdirSync(postDir, { recursive: true });
+    const postHtml = buildRouteHeadHtml(template, {
+      title: `${post.title} — Jawad Iqbal`,
+      description: post.description,
+      canonicalUrl: postUrl,
+      ogType: "article",
+      extraSchemas: postSchemas,
+    }).replace("<!--app-html-->", render(`/blog/${post.slug}`));
+    fs.writeFileSync(path.join(postDir, "index.html"), postHtml, "utf8");
+  }
+
+  // 3. Dynamically regenerate dist/sitemap.xml with blog routes
+  const today = new Date().toISOString().slice(0, 10);
+  const sitemapUrls = [
+    `  <url>\n    <loc>${SITE_URL}/</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>1.0</priority>\n  </url>`,
+    `  <url>\n    <loc>${SITE_URL}/blog</loc>\n    <lastmod>${today}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.9</priority>\n  </url>`,
+    ...posts
+      .filter((p) => p?.slug)
+      .map(
+        (p) =>
+          `  <url>\n    <loc>${SITE_URL}/blog/${escapeHtml(p.slug)}</loc>\n    <lastmod>${String(p.updatedAt || p.publishedAt || today).slice(0, 10)}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>`
+      ),
+  ];
+
+  const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls.join("\n")}\n</urlset>\n`;
+  fs.writeFileSync(path.join(distDir, "sitemap.xml"), sitemapXml, "utf8");
+
   console.log(
-    `Prerendered dist/index.html (${Buffer.byteLength(
-      finalHtml,
-      "utf8"
-    )} bytes) and verified all ${requiredChecks.length} SEO checks.`
+    `Prerendered dist/index.html, dist/blog/index.html, and ${posts.length} blog article pages; verified all ${requiredChecks.length} SEO checks.`
   );
 } finally {
   fs.rmSync(ssrDir, { recursive: true, force: true });

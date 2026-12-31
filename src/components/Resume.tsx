@@ -25,7 +25,7 @@ const Resume = () => {
     >
       <FadeIn>
         <div className="flex justify-center items-center text-center">
-          <Title title="4+ YEARS OF EXPERIENCE" des="My Resume" />
+          <Title title="5+ YEARS OF EXPERIENCE" des="My Resume" />
         </div>
         <div>
           <div
