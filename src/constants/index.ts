@@ -6,26 +6,36 @@ export const navLinksdata = [
   },
   {
     _id: 1002,
-    title: "Features",
-    link: "features",
+    title: "About",
+    link: "about",
   },
   {
     _id: 1003,
+    title: "Services",
+    link: "features",
+  },
+  {
+    _id: 1004,
     title: "Projects",
     link: "projects",
   },
   {
-    _id: 1004,
+    _id: 1005,
     title: "Resume",
     link: "resume",
   },
   {
-    _id: 1005,
-    title: "Testimonial",
+    _id: 1006,
+    title: "Testimonials",
     link: "testimonial",
   },
   {
-    _id: 1006,
+    _id: 1007,
+    title: "Connect",
+    link: "connect",
+  },
+  {
+    _id: 1008,
     title: "Contact",
     link: "contact",
   },

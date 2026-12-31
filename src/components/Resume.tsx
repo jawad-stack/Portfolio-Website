@@ -6,11 +6,18 @@ import Experience from "./Experience";
 import Achievement from "./Achievement";
 import { FadeIn } from "./FadeIn";
 
+type ResumeTab = "education" | "skills" | "experience" | "courses";
+
+const TABS: { id: ResumeTab; label: string }[] = [
+  { id: "education", label: "Education" },
+  { id: "skills", label: "Professional Skills" },
+  { id: "experience", label: "Experience" },
+  { id: "courses", label: "Courses" },
+];
+
 const Resume = () => {
-  const [educationData, setEducationData] = useState<boolean>(true);
-  const [skillData, setSkillData] = useState<boolean>(false);
-  const [experienceData, setExperienceData] = useState<boolean>(false);
-  const [coursesData, setCoursesData] = useState<boolean>(false);
+  const [activeTab, setActiveTab] = useState<ResumeTab>("education");
+
   return (
     <section
       id="resume"
@@ -21,73 +28,44 @@ const Resume = () => {
           <Title title="4+ YEARS OF EXPERIENCE" des="My Resume" />
         </div>
         <div>
-          <ul className="w-full grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4">
-            <li
-              onClick={() => {
-                setEducationData(true);
-                setSkillData(false);
-                setExperienceData(false);
-                setCoursesData(false);
-              }}
-              className={`${
-                educationData
-                  ? "border-designColor rounded-lg"
-                  : "border-transparent"
-              } resumeLi`}
-            >
-              Education
-            </li>
-            <li
-              onClick={() => {
-                setEducationData(false);
-                setSkillData(true);
-                setExperienceData(false);
-                setCoursesData(false);
-              }}
-              className={`${
-                skillData
-                  ? "border-designColor rounded-lg"
-                  : "border-transparent"
-              } resumeLi`}
-            >
-              Professional Skills
-            </li>
-            <li
-              onClick={() => {
-                setEducationData(false);
-                setSkillData(false);
-                setExperienceData(true);
-                setCoursesData(false);
-              }}
-              className={`${
-                experienceData
-                  ? "border-designColor rounded-lg"
-                  : "border-transparent"
-              } resumeLi`}
-            >
-              Experience
-            </li>
-            <li
-              onClick={() => {
-                setEducationData(false);
-                setSkillData(false);
-                setExperienceData(false);
-                setCoursesData(true);
-              }}
-              className={`${
-                coursesData
-                  ? "border-designColor rounded-lg"
-                  : "border-transparent"
-              } resumeLi`}
-            >
-              Courses
-            </li>
-          </ul>
+          <div
+            role="tablist"
+            aria-label="Resume sections"
+            className="w-full grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4"
+          >
+            {TABS.map((tab) => {
+              const isSelected = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`${
+                    isSelected
+                      ? "border-designColor rounded-lg"
+                      : "border-transparent"
+                  } resumeLi`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
         </div>
-        {educationData && <Education />}
-        {skillData && <Skills />}
-        {coursesData && <Achievement />}
-        {experienceData && <Experience />}
+        <div role="tabpanel" hidden={activeTab !== "education"}>
+          <Education />
+        </div>
+        <div role="tabpanel" hidden={activeTab !== "skills"}>
+          <Skills />
+        </div>
+        <div role="tabpanel" hidden={activeTab !== "experience"}>
+          <Experience />
+        </div>
+        <div role="tabpanel" hidden={activeTab !== "courses"}>
+          <Achievement />
+        </div>
       </FadeIn>
     </section>
   );

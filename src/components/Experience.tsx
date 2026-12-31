@@ -4,62 +4,36 @@ import ResumeCard from "./ResumeCard";
 const Experience = () => {
   return (
     <motion.div
-      initial={{ opacity: 0 }}
+      initial={false}
       animate={{ opacity: 1, transition: { duration: 0.5 } }}
       className="w-full flex flex-col lgl:flex-row gap-10 lgl:gap-20"
     >
-        <div>
+      <div>
         <div className="py-6 lgl:py-12 font-titleFont flex flex-col gap-4">
           <p className="text-sm text-designColor tracking-[4px]">2021 - Present</p>
-          <h2 className="text-3xl md:text-4xl font-bold">Job Experience</h2>
+          <h3 className="text-3xl md:text-4xl font-bold">Job Experience</h3>
         </div>
-        <div className="mt-6 lgl:mt-14 w-full h-[1000px] border-l-[6px] border-l-black border-opacity-30 flex flex-col gap-10">
+        <div className="mt-6 lgl:mt-14 w-full min-h-[750px] border-l-[6px] border-l-black border-opacity-30 flex flex-col gap-10">
           <ResumeCard
             title="Sr. Software Engineer"
             subTitle="Xeven Solutions - (2022 - Present)"
             result="Lahore, Pakistan"
-            des="Google's hiring process is an important part of our culture. Googlers care deeply about their teams and the people who make them up."
+            des="Leading frontend and MERN stack web application development with React.js, Next.js, TypeScript, and Node.js. Collaborating with cross-functional teams to ship scalable, maintainable, and high-performing production software."
           />
           <ResumeCard
             title="Software Engineer"
             subTitle="Altegon - (2021 - 2022)"
             result="Islamabad, Pakistan"
-            des="A popular destination with a growing number of highly qualified homegrown graduates, it's true that securing a role in Malaysia isn't easy."
+            des="Engineered responsive web interfaces and integrated RESTful APIs using React.js, JavaScript, and Node.js while improving component reusability and client-side performance."
           />
           <ResumeCard
             title="MERN Stack Developer"
-            subTitle="Self Employed - (2020 - Present)"
+            subTitle="Independent & Freelance - (2020 - Present)"
             result="Remote"
-            des="The Oman economy has grown strongly over recent years, having transformed itself from a producer and innovation-based economy."
+            des="Designing and delivering end-to-end full-stack applications using MongoDB, Express.js, React.js, Next.js, and Node.js, including e-commerce platforms, dashboards, and SEO-ready web apps."
           />
         </div>
       </div>
-      {/* <div>
-        <div className="py-6 lgl:py-12 font-titleFont flex flex-col gap-4">
-          <p className="text-sm text-designColor tracking-[4px]">2001 - 2020</p>
-          <h2 className="text-3xl md:text-4xl font-bold">Trainer Experience</h2>
-        </div>
-        <div className="mt-6 lgl:mt-14 w-full h-[1000px] border-l-[6px] border-l-black border-opacity-30 flex flex-col gap-10">
-          <ResumeCard
-            title="Gym Instructor"
-            subTitle="Rainbow Gym Center (2015 - 2020)"
-            result="DHAKA"
-            des="The training provided by universities in order to prepare people to work in various sectors of the economy or areas of culture."
-          />
-          <ResumeCard
-            title="Web Developer and Instructor"
-            subTitle="SuperKing College (2010 - 2014)"
-            result="CANADA"
-            des="Higher education is tertiary education leading to award of an academic degree. Higher education, also called post-secondary education."
-          />
-          <ResumeCard
-            title="School Teacher"
-            subTitle="Kingstar Secondary School (2001 - 2010)"
-            result="NEVADA"
-            des="Secondary education or post-primary education covers two phases on the International Standard Classification of Education scale."
-          />
-        </div>
-      </div> */}
     </motion.div>
   );
 };
