@@ -6,13 +6,47 @@ import { navLinksdata } from "../constants";
 import { SITE_CONFIG } from "../constants/seo";
 import SocialLinks from "./SocialLinks";
 
-const Navbar = () => {
+interface NavbarProps {
+  currentPath?: string;
+  onNavigate?: (path: string) => void;
+}
+
+const Navbar = ({ currentPath = "/", onNavigate }: NavbarProps) => {
   const [showMenu, setShowMenu] = useState(false);
+
+  const handleLinkClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    link: string
+  ) => {
+    if (link.startsWith("/")) {
+      if (onNavigate) {
+        e.preventDefault();
+        onNavigate(link);
+        setShowMenu(false);
+      }
+      return;
+    }
+
+    if (currentPath !== "/" && onNavigate) {
+      e.preventDefault();
+      onNavigate("/");
+      setShowMenu(false);
+      setTimeout(() => {
+        document.getElementById(link)?.scrollIntoView({ behavior: "smooth" });
+      }, 60);
+    }
+  };
 
   return (
     <header className="w-full h-24 sticky top-0 z-50 backdrop-blur-2xl transition-colors bg-bodyColor/80 mx-auto flex justify-between items-center font-titleFont border-b-[1px] border-b-gray-600 px-4">
       <a
-        href="#home"
+        href={currentPath === "/" ? "#home" : "/"}
+        onClick={(e) => {
+          if (currentPath !== "/" && onNavigate) {
+            e.preventDefault();
+            onNavigate("/");
+          }
+        }}
         className="flex gap-3 items-center"
         aria-label="Jawad Iqbal — Home"
       >
@@ -29,14 +63,27 @@ const Navbar = () => {
       </a>
       <nav aria-label="Primary navigation">
         <ul className="hidden mdl:inline-flex items-center gap-4 lg:gap-7">
-          {navLinksdata.map(({ _id, title, link }) => (
-            <li
-              className="text-sm lg:text-base font-normal text-gray-300 tracking-wide cursor-pointer hover:text-designColor duration-300"
-              key={_id}
-            >
-              <a href={`#${link}`}>{title}</a>
-            </li>
-          ))}
+          {navLinksdata.map(({ _id, title, link }) => {
+            const href = link.startsWith("/")
+              ? link
+              : currentPath === "/"
+              ? `#${link}`
+              : `/#${link}`;
+            const isActiveRoute =
+              link.startsWith("/") && currentPath.startsWith(link);
+            return (
+              <li
+                className={`text-sm lg:text-base font-normal tracking-wide cursor-pointer hover:text-designColor duration-300 ${
+                  isActiveRoute ? "text-designColor" : "text-gray-300"
+                }`}
+                key={_id}
+              >
+                <a href={href} onClick={(e) => handleLinkClick(e, link)}>
+                  {title}
+                </a>
+              </li>
+            );
+          })}
         </ul>
         <button
           type="button"
@@ -68,19 +115,29 @@ const Navbar = () => {
                 </p>
               </div>
               <ul className="flex flex-col gap-4">
-                {navLinksdata.map((item) => (
-                  <li
-                    key={item._id}
-                    className="text-base font-normal text-gray-300 tracking-wide cursor-pointer hover:text-designColor duration-300"
-                  >
-                    <a
-                      href={`#${item.link}`}
-                      onClick={() => setShowMenu(false)}
+                {navLinksdata.map((item) => {
+                  const href = item.link.startsWith("/")
+                    ? item.link
+                    : currentPath === "/"
+                    ? `#${item.link}`
+                    : `/#${item.link}`;
+                  return (
+                    <li
+                      key={item._id}
+                      className="text-base font-normal text-gray-300 tracking-wide cursor-pointer hover:text-designColor duration-300"
                     >
-                      {item.title}
-                    </a>
-                  </li>
-                ))}
+                      <a
+                        href={href}
+                        onClick={(e) => {
+                          handleLinkClick(e, item.link);
+                          setShowMenu(false);
+                        }}
+                      >
+                        {item.title}
+                      </a>
+                    </li>
+                  );
+                })}
               </ul>
               <div className="flex flex-col gap-4">
                 <h2 className="text-base uppercase font-titleFont">

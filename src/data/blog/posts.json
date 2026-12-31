@@ -1,0 +1,26 @@
+[
+  {
+    "slug": "production-lessons-mern-nextjs-architecture",
+    "title": "What Shipping Production MERN & Next.js Apps Teaches You Beyond Tutorials",
+    "description": "Practical engineering lessons from building production React, Next.js, Node.js, Express, MongoDB, and PostgreSQL applications with clean API boundaries.",
+    "category": "Full-Stack Engineering",
+    "tags": ["Next.js", "Node.js", "MERN Stack", "Architecture", "TypeScript"],
+    "primaryKeyword": "production MERN Next.js architecture",
+    "readingTimeMinutes": 5,
+    "publishedAt": "2026-12-30T10:00:00.000Z",
+    "updatedAt": "2026-12-30T10:00:00.000Z",
+    "authorName": "Jawad Iqbal",
+    "aiAssisted": false,
+    "bodyMd": "Tutorials optimize for getting an app running in 20 minutes, whereas production engineering optimizes for keeping that app predictable months later. Across full-stack React, Next.js, Node.js, MongoDB, and PostgreSQL systems, most failures come from unclear data boundaries, missing validation, and unguarded async work.\n\n## Why Do Tutorial Architectures Break Under Real Traffic?\n\nTutorial code usually mixes route handlers, database queries, and third-party API calls in a single file because there are only two endpoints to maintain. Once features multiply, any change to a schema or third-party SDK forces edits across dozens of routes.\n\nSeparating HTTP transport (request parsing, status codes, Zod validation) from domain services keeps your core logic testable without booting an HTTP server or touching live third-party APIs.\n\n- Validate every inbound payload at the API boundary before it reaches business logic.\n- Keep database transactions explicit whenever two tables must stay consistent.\n- Return structured error codes so the frontend handles failures gracefully.\n\n## How Should You Structure Background Jobs on Free or Serverless Tiers?\n\nLong-running operations such as AI generation, email dispatching, or scheduled publishing should never rely solely on in-memory `setInterval` loops inside web servers. Free-tier Node.js hosts sleep after idle periods and serverless functions terminate once a response is sent.\n\nA database-backed job queue paired with idempotency keys and externally triggered cron schedules gives you predictable execution:\n\n```ts\n// Idempotent worker pattern: lock atomically before side effects\nconst job = await lockNextDueJob(now);\nif (!job) return { processed: 0 };\nawait executeWithRetryAndBackoff(job);\n```\n\n## What Makes Frontend Performance Hold Up Over Time?\n\nIn React and Next.js applications, slow pages rarely come from React itself—they come from client-side request waterfalls, unindexed database queries, and shipping non-essential JavaScript for static sections.\n\nPre-rendering public pages as static HTML with valid structured data ensures search engines and visitors get instant first contentful paint while reserving dynamic client hydration for genuinely interactive workflows.",
+    "faq": [
+      {
+        "q": "When should you move from Mongoose/MongoDB to PostgreSQL with Prisma?",
+        "a": "Choose PostgreSQL when your application relies heavily on relational joins, strict multi-step transactions, job locking, or complex scheduling queries. MongoDB remains strong for flexible document catalogs."
+      },
+      {
+        "q": "Why validate requests with Zod in Express and Next.js?",
+        "a": "Zod catches malformed inputs at runtime at the HTTP boundary and gives you clear validation errors before invalid shapes corrupt database records or crash downstream services."
+      }
+    ]
+  }
+]

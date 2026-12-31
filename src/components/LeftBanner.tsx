@@ -1,22 +1,30 @@
 import { useTypewriter, Cursor } from "react-simple-typewriter";
 import { FaReact } from "react-icons/fa";
 import {
-  SiExpress,
   SiMongodb,
   SiNextdotjs,
   SiNodedotjs,
+  SiPostgresql,
   SiTypescript,
 } from "react-icons/si";
 import { SITE_CONFIG } from "../constants/seo";
 import { FadeIn } from "./FadeIn";
 import SocialLinks from "./SocialLinks";
 
+const HERO_METRICS = [
+  { value: "5+", label: "Years Experience" },
+  { value: "15+", label: "Projects Delivered" },
+  { value: "30%", label: "Faster Load Times" },
+  { value: "90+", label: "Technical SEO / GEO" },
+];
+
 const LeftBanner = () => {
   const [text] = useTypewriter({
     words: [
-      "React.js & Next.js Frontends.",
-      "Scalable MERN Stack Apps.",
-      "Node.js & Express APIs.",
+      "Next.js, React.js & TypeScript.",
+      "Scalable MERN & PostgreSQL Apps.",
+      "Google Gemini & LangGraph AI.",
+      "Technical SEO & Core Web Vitals.",
     ],
     loop: true,
     typeSpeed: 20,
@@ -25,7 +33,7 @@ const LeftBanner = () => {
   });
 
   return (
-    <FadeIn immediate className="w-full lgl:w-1/2 flex flex-col gap-12 z-10">
+    <FadeIn immediate className="w-full lgl:w-1/2 flex flex-col gap-10 z-10">
       <div className="flex flex-col gap-5">
         <p className="text-sm uppercase tracking-[3px] text-designColor font-medium">
           Welcome to my portfolio
@@ -38,16 +46,33 @@ const LeftBanner = () => {
           </span>
         </h1>
         <h2 className="text-xl sm:text-2xl font-bold text-gray-300 min-h-[2rem]">
-          Specializing in <span>{text || "React.js, Next.js & Node.js."}</span>
+          Specializing in{" "}
+          <span>{text || "Next.js, React.js, Node.js & AI."}</span>
           <Cursor cursorStyle="|" cursorColor="#ff014f" />
         </h2>
         <p className="text-base font-bodyFont leading-7 tracking-wide text-gray-300">
-          Based in {SITE_CONFIG.location} and currently working at{" "}
-          {SITE_CONFIG.company}, Jawad Iqbal builds dynamic React.js and Next.js
-          web applications, scalable Node.js and Express.js backend APIs, and
-          high-performing MongoDB and TypeScript solutions.
+          Based in {SITE_CONFIG.location} with 5+ years of experience across{" "}
+          {SITE_CONFIG.company}, {SITE_CONFIG.previousCompanies}, and{" "}
+          {SITE_CONFIG.venture}, Jawad Iqbal builds production React.js and
+          Next.js web applications, Node.js and Express APIs, PostgreSQL and
+          MongoDB data architectures, and applied Google Gemini AI platforms.
         </p>
       </div>
+
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+        {HERO_METRICS.map((metric) => (
+          <div
+            key={metric.label}
+            className="rounded-lg bg-black bg-opacity-30 border border-gray-800 px-3 py-3 shadow-shadowOne"
+          >
+            <p className="text-2xl font-bold text-designColor font-titleFont">
+              {metric.value}
+            </p>
+            <p className="text-xs text-gray-300 mt-1">{metric.label}</p>
+          </div>
+        ))}
+      </div>
+
       <div className="flex flex-col xl:flex-row gap-6 lgl:gap-4 justify-between">
         <div>
           <h2 className="text-base uppercase font-titleFont mb-4">
@@ -78,10 +103,10 @@ const LeftBanner = () => {
             </span>
             <span
               className="bannerIcon"
-              title="Express.js"
-              aria-label="Express.js"
+              title="PostgreSQL"
+              aria-label="PostgreSQL"
             >
-              <SiExpress />
+              <SiPostgresql />
             </span>
             <span className="bannerIcon" title="MongoDB" aria-label="MongoDB">
               <SiMongodb />
